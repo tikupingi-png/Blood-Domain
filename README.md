@@ -28,6 +28,7 @@ Plain JavaScript, no build step. Open `index.html` through any web server.
 | `js/shibuya.js` | the night of 31 October and the morning after |
 | `js/art.js` | pictures as SVG |
 | `js/domains.js` | domain expansions: `BD.DOMAINS[technique] = function (canvas, done)`, and the awakening: `BD.AWAKENING = function (canvas, done, {tech, rare, six})` |
+| `js/faces.js` | drawn faces and the scenery, both from Shindai |
 | `js/ui.js` | the screens, and `BD.BLACKFLASH = function (canvas, done)` |
 
 Test: `node tools/test.js 100` plays a hundred lives. `node tools/test.js 100 1 sloppy` plays them badly and shows how hard the fights are.
