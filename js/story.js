@@ -477,6 +477,7 @@ Then, all of a sudden, he lets go.
 Sixteen minutes past eleven.
 It isn’t a sound. It’s as if somebody had taken hold of the whole city by the scruff of the neck.
 Two kilometres from here, on the roof of a school, a boy whom you’ve never met has swallowed something that nobody ought to swallow. And somebody’s woken up in him who’s been dead for a thousand years, and he’s laughing.
+?kin:yuji| You know that there’s only one person at that school who’d do something as stupid as that for somebody else. You’ve got the same grandfather.
 Every curse in Sendai goes down on its knees. So does the Lifeguard. The water’s standing still in the air, drop by drop.
 You’ve got eleven seconds. You don’t know that. You only know that nothing’s moving except you.
 > Get the boy out of here => You run along the edge with him, through the drops. They’re cold, and they’re hanging there like beads. He tries to catch one. -> out ; keep:boyout

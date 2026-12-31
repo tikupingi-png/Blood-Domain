@@ -48,7 +48,7 @@ And then you notice something: every one of these people applied again. It says 
 You lie there until they unlock the door. “In spring it’s the next one,” somebody says, not unkindly.
 > “Give me the form for the spring.” => They’ve got it on them already. There’s even a pencil with it. -> end ; pts+1 ; xp+25 ; body+1 ; log:You failed the exam and took the form for the next one with you.`},
 
-film1:{t:'The Worst Film in the World',week:13,bg:'city',b:`
+film1:{t:'The Worst Film in the World',week:13,when:'!kin:junpei',bg:'city',b:`
 # a
 It’s raining, and you’ve got two hours until your train. The cinema’s so small that the popcorn’s sold by the projectionist. There’s one single person in there. He’s about your age, he’s got a fringe down over half of his face, and it’s a school day.
 On the screen a man’s turning into an earthworm. It takes twenty minutes. You can see the string.
@@ -76,10 +76,24 @@ You find him behind the primary school, among the bicycles. He’s as tall as th
 On the wall there’s a man leaning, in a light suit and with odd glasses. He’s loosening his tie. “I’m needed at another school,” he says. “I’m Nanami. I’ll say it only once, because I don’t like saying it. There’s no way back for them. I’ve tried it. It isn’t a curse. It’s a person.” He looks at his watch. “You don’t have to do this. That’s an adult’s job. I’ll be back in forty minutes.”
 > “In forty minutes the bell goes, and all of the children come out.” => He knows that. He’d hoped that you wouldn’t work it out. “Then I’m sorry,” says Nanami, and he bows, quite low, as you do to a colleague. -> c ; keep:nanami
 > “Isn’t there *anything*?” => “There’s how,” says Nanami. “Not whether. But how you do it, that’s always up to you.” -> c ; keep:how
+> ?kin:junpei&nagi| “Which other school?” => He says the name. It’s Junpei’s. Nagi’s safe at yours, with a cup of tea. *He* went back, because he’d left something there. “Go,” says Nanami, and loosens his tie. “I’ll do this one. That’s my job.” -> jrun ; keep:nanami
 # c
 “Dau. Ghter,” says F7. He doesn’t want to hurt you. His arms do.
 > Get between him and the school -> d / down ; fight:f7
 > “What’s she called?” -> name / d ; test:control|7
+# jrun @junpei
+You run through half of Kawasaki. There’s a boy in a red hood standing on the stairs of the school, with his arms round your cousin, and there’s somebody with long grey hair coming down behind them, and he’s stretching out a hand.
+You know what that hand does. You’ve just been standing in front of it, among the bicycles.
+> “JUNPEI! THE WORM’S GOT A LAWYER!” -> junw / junl ; test:body|8
+> Throw yourself between the hand and him -> junw / junl ; fight:mahito
+# junw @junpei
+He turns his head. It’s the stupidest sentence that anybody’s ever shouted in that school. It’s only because of that that the hand reaches past him, by the breadth of a finger, and gets hold of a banister. The banister screams.
+The boy in the red hood’s already between you. “Run,” he says. “*Please*.” You’ve got Junpei by the sleeve, and you run, and you don’t stop until there’s a sea in front of you.
+> “In the third one,” says Junpei after an hour, “there’s a trial.” => He’s laughing, and crying, and he hasn’t got any shoes on. Somewhere behind you there’s a man between the bicycles whom you didn’t go to. Nanami’s done it. He’ll never tell you how. -> end ; keep:junpeisaved ; keep:cinemadone ; pts+3 ; xp+110 ; log:You got Junpei out of Kawasaki. Everywhere else he’d have died that day.
+# junl @junpei
+He turns his head. He’s seen you. He’s even smiling a bit, the way that he does when the string’s showing.
+Then the hand’s there.
+> Stay with him => He hasn’t got the right shape any more, and he still knows you. “Is Mum all right?” he asks. You say yes. It’s true. It’s the only thing about this day that you’d do again in exactly the same way. -> end ; keep:junpeidead ; keep:cinemadone ; hurt:15 ; pts+2 ; xp+90 ; log:You got there in time to see it. Junpei asked whether his mum was all right, and she was.
 # name
 All of the mouths stop. It’s the first question that anybody’s asked him today.
 “Hana,” they say, all of them together, for the first time. And he sits down between the bicycles, as big as he is, and puts his hands under himself, so that they can’t do anything.
@@ -97,7 +111,8 @@ In the schoolhouse they’re singing. It’s a song about a snail.
 The bell goes. A little girl in a yellow hat’s standing at the gate and looking left and right. Her mother’s there. Somebody’s phoned her. She’s being so brave that you can’t look.
 ?film| And then you hear it over the radio. At another school, in the same town. A pupil. Yoshino. First name Junpei. “He’s been, we couldn’t,” says somebody. And then for a long time only crackling.
 ?film| It’s Friday. Yesterday was Thursday.
-?!film| Over the radio you hear that it’s over at the other school, too. There was a boy. He didn’t make it. They don’t say his name, and you ask for it. Junpei Yoshino. Now there are two people who know it.
+?kin:junpei| Then it comes over the radio. The other school. A pupil. Yoshino. First name Junpei. Somebody’s asking whether there are any relatives. You’re holding the radio, and you can’t find the button.
+?!film&!kin:junpei| Over the radio you hear that it’s over at the other school, too. There was a boy. He didn’t make it. They don’t say his name, and you ask for it. Junpei Yoshino. Now there are two people who know it.
 On the way to the station somebody’s coming towards you, whistling. He’s got long grey hair and stitches all over his face, and he’s as cheerful as a child on holiday. He tilts his head to one side and looks at you, not at your face, but a bit further in.
 > Don’t move => “Ooh,” he says. “That’s a nice shape.” Then he’s round the corner. It’s a long time before you breathe. -> f ; keep:still
 > “Was that you?” => He beams. “Which one?” asks Mahito. He really does want to know. He doesn’t touch you. You’ve no idea why. You’ll be thinking about it for years. -> f ; keep:askedhim ; energy+1

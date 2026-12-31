@@ -11,7 +11,9 @@ A life game in the world of Jujutsu Kaisen, for the phone and the browser. A fre
 - June to November 2018, week by week: jobs, training, people
 - Fights turn by turn, with Black Flash and a domain expansion for every technique (the animations are placeholders)
 - A skill tree with Curse Points
-- Four events in which time stands still: The Night in Sendai, Seat F7, The Black Curtain, and Shibuya, one night in six parts
+- Every big moment from 2006 to Christmas Eve 2018 as an event in which time stands still. In most of them there are more places than moments, so you choose, and the rest happens without you
+- What you save or lose comes back later, and there’s a list of what’s different because of you
+- Twelve relatives from the series, if you spend a roll on it and are lucky
 
 ## How it’s built
 
@@ -26,6 +28,8 @@ Plain JavaScript, no build step. Open `index.html` through any web server.
 | `js/story.js` | the beginnings, jobs, people, Sendai |
 | `js/september.js` | July to October 2018: the exam, the cinema, the Goodwill Event |
 | `js/shibuya.js` | the night of 31 October and the morning after |
+| `js/events.js` | the other frozen moments: childhood, July, October, November, Shinjuku, New Year |
+| `js/family.js` | relatives, and their scenes |
 | `js/art.js` | pictures as SVG |
 | `js/domains.js` | domain expansions: `BD.DOMAINS[technique] = function (canvas, done)`, and the awakening: `BD.AWAKENING = function (canvas, done, {tech, rare, six})` |
 | `js/faces.js` | drawn faces and the scenery, both from Shindai |

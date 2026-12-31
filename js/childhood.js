@@ -239,18 +239,7 @@ You’re thirteen. You’ve got too long arms, and a voice that does as it likes
 > Write back, whatever it is you’ve got to say => You throw away nine versions. The tenth’s got one sentence in it: I’m still here. -> end ; control+1 ; bond:mio+1 ; mark:You wrote: I’m still here.
 > Put it under your pillow, and train => You get up at five. At half past six the sun rises, and you’ve already won against somebody: you. -> end ; body+1 ; mark:You got up at five for a whole year.
 > Go up on the roof and shout => All over the town the dogs answer you. Then a crow. Then, from very far away, something that isn’t either. You climb down rather fast. -> end ; energy+1 ; mark:You shouted from the roof, and something answered.`},
-y14:{t:'Christmas Eve',bg:'city',b:`
-# a
-It’s the 24th of December 2017. A man in a monk’s robe has declared war on everybody who can’t see curses. A thousand in Shinjuku, a thousand in Kyoto, he’s announced it like a concert.
-?!clan:none| All the grown-ups have gone. They’ve put on their good coats, the ones you’re meant to be buried in. “You’re the oldest one here,” your mother said to you. There are six small ones sitting in the big room, and the television isn’t working.
-?clan:none| You don’t know anything about that. You only know that since this afternoon every crow’s been flying in the same direction, and that there’s something standing in every window that’s dark. In your block the electricity’s off. The small ones from the second floor have come up to you, because you’ve got the torch.
-Something’s scratching at the front door. It isn’t a big one. It only got lost on its way to the big ones.
-> Go out to it, and shut the door behind you -> out ; body+1
-> Put the lights on: every candle, every torch => It’s so bright that the small ones think that this is what Christmas is. The scratching gets less, and then it stops. They like it best where people are afraid, and nobody is. -> end ; energy+1 ; mark:On Christmas Eve you lit every candle in the house.
-> Tell the small ones a story, louder than the scratching => It’s about a coat that nobody wanted to wear. You don’t know where you’re getting it from. At the end even the scratching’s listening. -> end ; control+1 ; mark:On Christmas Eve you told a story, louder than the scratching.
-# out
-It’s got snow on it, and it’s hardly bigger than a dog. It’s over quickly. You stay standing outside for a bit, so that the small ones don’t see your hands.
-> Go back in => “Who was it?” asks the smallest one. “Wrong address,” you say. In the morning the grown-ups come home. Not all of them. -> end ; mark:On Christmas Eve you went outside and shut the door behind you.`},
+/* y14, Christmas Eve 2017, is in events.js */
 
 /* ---- 2018: what became of Mio ---- */
 mio1:{t:'Nine Notes',week:6,when:'mio',bg:'city',b:`

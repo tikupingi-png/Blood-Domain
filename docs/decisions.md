@@ -78,8 +78,23 @@ Moments in which time stands still. You’re somewhere else each time, with your
 
 | When | What | In the game |
 | --- | --- | --- |
-| June | The finger at Sugisawa Third High School | In the first version: The Night in Sendai |
+| 2006, 2007 | Riko Amanai at the aquarium, Getō after the village | In: The Girl at the Big Window, Platform for Two (childhood) |
+| 24 December 2017 | The Night Parade of a Hundred Demons | In: A Hundred Demons (childhood) |
+| 22 June | The finger at Sugisawa Third High School | In: The Night in Sendai |
+| July | The detention centre, Yūji’s first death | In: Three Went In. The day is ours |
 | September | Junpei and Mahito, then the Goodwill Event | In: Seat F7, and The Black Curtain. The exact days are ours, the series only says September |
-| 31 October | Shibuya | In: one night in six parts |
-| November | The Culling Game begins, the Zenin clan is wiped out | Later |
-| 24 December | Shinjuku | Later |
+| October | Yasohachi Bridge | In: Please Hold the Line. The day is ours |
+| 31 October | Shibuya | In: one night in six parts, a seventh if you met the twins in 2007 |
+| 8 to 10 November | Yūta’s vow, the end of the Zenin | In: The Boy With the Ring, The House That Went Quiet. The days are ours |
+| 12 to 16 November | The Culling Game: Higuruma’s court, Sendai, Tokyo No. 2, Sakurajima, Megumi, Yuki and Tengen | In: In the Name of the People, Two Out of Three, The Wrong Boy Smiles |
+| 19 November | Gojō comes back | In: He’s Back |
+| 24 December | Shinjuku | In: one day in three parts |
+| after | The years after Shinjuku, heirs | Later |
+
+## Events after Shindai's scheme, decisions, family (31 December 2026)
+
+- **Asked for** by the player: every time-frozen event of the series, quests after Shindai's scheme, decisions that really matter, and being related to people from the series, which costs rolls.
+- **Fields:** in most events there are more places than moments. Every place costs a moment and can be gone to once; what you leave out happens without you. In the script: `m:` on the scene, the node `f` is the map, `z` is what comes of it, the effect `free` costs nothing.
+- **Decisions come back:** `BD.CHANGES` in `js/events.js` lists them, and the player sees the list on their own page and at the end.
+- **What can be changed:** single lives, if you've earned it and at a price. Mai (Maki stays weaker), Choso, Nanako and Mimiko, Junpei (only as his cousin), Nanami, Gojō (he loses his eyes, an arm and his strength). Kenjaku's plan and the big outcomes stay as they are.
+- **Family:** twelve relatives, a spin costs one roll, about half of the spins bring nobody. A relative brings their clan along; rolling the clan again can lose them. No romance with family.

@@ -29,7 +29,7 @@ button{cursor:pointer;border:0;background:none;text-align:left;touch-action:mani
 .cd.gold{border-color:var(--gold);color:inherit}.cd.gold .go{color:var(--gold)}.cd.tall{padding:18px 14px}.cd .em .face{width:46px;border-radius:50%;margin:0 -7px;display:block;border:2px solid var(--metal)}
 .hint{margin:2px 2px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chips span{background:#143a34;border:1px solid #2f7a63;color:#bdf3da;border-radius:20px;padding:3px 11px;font-size:14px}
-.tag{display:inline-block;background:#5a0d18;border:1px solid #a3323f;color:#ffd0cb;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700}
+.tag{display:inline-block;white-space:nowrap;background:#5a0d18;border:1px solid #a3323f;color:#ffd0cb;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700}
 .bar{height:7px;border:1px solid var(--metal2);border-radius:20px;background:#451f29;position:relative;overflow:hidden}.bar i{position:absolute;inset:0;border-radius:20px;transform-origin:left;background:var(--fresh);transition:transform .35s}.bar.c i{background:var(--cold)}.bar.g i{background:var(--good)}.bar.y i{background:var(--gold)}
 .face{display:block}
 /* top */
@@ -101,3 +101,8 @@ dl{padding:4px 13px}dl div{display:flex;justify-content:space-between;gap:12px;p
 .ring{position:relative;width:250px;height:250px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;overflow:visible}.ring p{position:absolute;top:-92px;width:320px;text-align:center}
 @media(min-width:700px){.view,.foe{height:320px}.foe svg:not(:first-child),.foe .face{height:276px}.pn{padding-left:16px;padding-right:16px}.dw{width:340px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+/* a field: moments and places */
+.moments{margin:4px 0 2px}.moments b{font-size:14px;color:var(--gold)}.seg{display:flex;gap:5px;margin-bottom:6px}.seg i{flex:1;height:7px;border-radius:4px;background:#ffffff1c}.seg i.on{background:var(--gold)}
+.cd u{text-decoration:none;color:var(--accent);font-weight:700}.cd.let{opacity:.82;border-style:dashed}
+.chg{list-style:none;margin:0 0 14px;padding:0}.chg li{padding:9px 12px;border-left:3px solid var(--accent);background:var(--card);margin-bottom:6px;border-radius:0 8px 8px 0;font-size:15px}
