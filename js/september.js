@@ -3,7 +3,7 @@
 (function(){
 var BD=window.BD;
 BD.WHO.itsuki={n:'Itsuki Mibu',side:'sorcerer',when:'itsuki',talk:['itsuki1'],d:'Class B of the other school. Can’t lie, and it shows.'};
-BD.WHO.junpei={n:'Junpei Yoshino',d:''};BD.WHO.mahito={n:'The man with the stitches',d:''};BD.WHO.nanami={n:'Kento Nanami',d:''};
+BD.WHO.junpei={n:'Junpei Yoshino',d:''};BD.WHO.mahito={n:'Mahito',d:''};BD.WHO.nanami={n:'Kento Nanami',d:''};
 BD.WHO.suzu.talk.push('suzu3');BD.WHO.goro.talk.push('goro3');BD.WHO.kiri.talk.push('kiri2');BD.WHO.rei.talk.push('rei3');BD.WHO.nakano.talk.push('nakano2');
 
 BD.pack({

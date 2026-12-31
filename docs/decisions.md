@@ -61,7 +61,8 @@
 ## Still open
 
 - The Six Eyes in 2018: the player wants Gojō’s twin. A twin would be 28 in 2018, and you begin at 15. In the first version nobody can explain your eyes, not even Gojō. Suggestion: that stays a mystery with a real answer later on. To be decided by the player.
-- Whether the biggest canon events stay fixed while single people, for example Nanami, can be saved if you’ve earned it (suggestion).
+- Nanami: in the game he dies as in the series, unless you’ve earned it (spoken to him in Kawasaki, a reason for Mahito to stop, and a very hard fight). This was a suggestion, and the player answered “Continue”. To undo it: take the two choices with `fight:mahito` out of `js/shibuya.js`. Gojō’s sealing, Junpei and Sukuna’s domain are fixed.
+- Our own people can die for good: Gorō, Kirishima or Uncle Nakano.
 - The order of the eras is suggested in `docs/story-plan.md`, not agreed yet.
 - Whether somebody can change sides during a life.
 - Which of the invented clans join the known families, and when.
@@ -78,6 +79,6 @@ Moments in which time stands still. You’re somewhere else each time, with your
 | --- | --- | --- |
 | June | The finger at Sugisawa Third High School | In the first version: The Night in Sendai |
 | September | Junpei and Mahito, then the Goodwill Event | In: Seat F7, and The Black Curtain. The exact days are ours, the series only says September |
-| 31 October | Shibuya | Next |
+| 31 October | Shibuya | In: one night in six parts |
 | November | The Culling Game begins, the Zenin clan is wiped out | Later |
 | 24 December | Shinjuku | Later |

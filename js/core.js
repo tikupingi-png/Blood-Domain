@@ -56,7 +56,7 @@ BD.save=function(){if(BD.G)store(KEY,BD.G);store(META,BD.meta);};
 BD.load=function(){var m=load(META),g=load(KEY);if(m&&typeof m==='object')Object.keys(BD.meta).forEach(function(k){if(typeof m[k]==='number')BD.meta[k]=m[k];});
   if(g&&g.v===1&&BD.CLANS[g.clan]&&BD.TECHS[g.tech]&&g.stats&&g.nodes&&g.f&&g.bond){BD.G=g;if(g.cur&&!BD.SCENES[g.cur.s])g.cur=null;return true;}BD.G=null;return false;};
 /* the end of a life pays rolls for the next one */
-BD.worth=function(){var G=BD.G,s=G.wins+G.grade*3+(G.f.saved||0)*4+Object.keys(G.bond).reduce(function(a,k){return a+Math.max(0,G.bond[k]);},0);return {s:s,rolls:s>=26?3:s>=14?2:s>=6?1:0};};
+BD.worth=function(){var G=BD.G,s=G.wins+G.grade*3+Math.floor((G.ppl||0)/30)+(G.f.saved||0)*4+Object.keys(G.bond).reduce(function(a,k){return a+Math.max(0,G.bond[k]);},0);return {s:s,rolls:s>=26?3:s>=14?2:s>=6?1:0};};
 BD.endLife=function(){var w=BD.worth();if(!BD.G.god){BD.meta.rolls=w.rolls;BD.meta.six=Math.min(10,(BD.meta.six||0)+(w.rolls>=2?1:0));}BD.meta.lives++;BD.G=null;try{localStorage.removeItem(KEY);}catch(e){}store(META,BD.meta);return w;};
 /* ---- the script: # scene / text / ?cond| text / > ?cond| label => answer -> next [/ other] ; effect ; effect ---- */
 BD.SCENES={};
@@ -70,7 +70,7 @@ function parse(b,id){var N={},n=null,first=null;b.split('\n').forEach(function(l
 BD.is=function(c){if(!c)return true;var G=BD.G;return c.split('/').some(function(a){return a.split('&').every(function(x){x=x.trim();var no=x[0]==='!';if(no)x=x.slice(1);var p=x.split(':'),v;
     if(p.length===1)v=x==='six'?!!G.six:!!G.f[x];else if(p[0]==='clan')v=G.clan===p[1];else if(p[0]==='tech')v=G.tech===p[1];else if(p[0]==='side')v=G.side===p[1];else if(p[0]==='school')v=G.school===p[1];else if(p[0]==='yen')v=G.yen>=+p[1];else if(p[0]==='bond')v=(G.bond[p[1]]||0)>=+p[2];else throw Error('condition '+x);
     return no?!v:v;});});};
-BD.say=function(t){var G=BD.G,f=G.sex==='f',W={N:G.name,C:BD.CLANS[G.clan].n,T:BD.TECHS[G.tech].n,A:BD.TECHS[G.tech].a.n,he:f?'she':'he',He:f?'She':'He',him:f?'her':'him',his:f?'her':'his',boy:f?'girl':'boy',son:f?'daughter':'son',S:G.school==='kyoto'?'Kyoto':'Tokyo'};
+BD.say=function(t){var G=BD.G,f=G.sex==='f',W={N:G.name,C:BD.CLANS[G.clan].n,T:BD.TECHS[G.tech].n,A:BD.TECHS[G.tech].a.n,he:f?'she':'he',He:f?'She':'He',him:f?'her':'him',his:f?'her':'his',boy:f?'girl':'boy',son:f?'daughter':'son',S:G.school==='kyoto'?'Kyoto':'Tokyo',P:G.ppl||0};
   return t.replace(/\[([^\[\]:]+(?::[\w]+)*)\?([^|\]]*)\|([^\]]*)\]/g,function(m,c,a,b){return BD.is(c)?a:b;}).replace(/\{(\w+)\}/g,function(m,k){if(!(k in W))throw Error('word '+m);return W[k];});};
 BD.fx=function(x){var G=BD.G,m;
   if((m=/^bond:(\w+)([+-]\d+)$/.exec(x))){G.bond[m[1]]=(G.bond[m[1]]||0)+ +m[2];return (BD.WHO[m[1]]||{n:m[1]}).n+(+m[2]>0?' likes that':' won’t forget that');}
@@ -80,6 +80,7 @@ BD.fx=function(x){var G=BD.G,m;
   if((m=/^(body|energy|control)([+-]\d+)$/.exec(x))){if(m[1]==='energy'&&G.tech==='none')m[1]='body';G.stats[m[1]]+= +m[2];return {body:'Stronger body',energy:'More cursed energy',control:'Better control'}[m[1]];}
   if((m=/^hurt:(\d+)$/.exec(x))){G.hp=Math.max(.1,G.hp-m[1]/100);return 'You’re hurt';}
   if((m=/^heal:(\d+)$/.exec(x))){G.hp=Math.min(1,G.hp+m[1]/100);return 'You feel better';}
+  if((m=/^ppl\+(\d+)$/.exec(x))){G.ppl=(G.ppl||0)+ +m[1];return +m[1]+(m[1]==='1'?' person':' people')+' brought out';}
   if((m=/^xp\+(\d+)$/.exec(x))){var u=BD.gain(+m[1]);return u?'Level '+G.lv+', +'+u+(u>1?' Curse Points':' Curse Point'):'';}
   if((m=/^school:(tokyo|kyoto)$/.exec(x))){G.school=m[1];return m[1]==='kyoto'?'Kyoto Jujutsu High':'Tokyo Jujutsu High';}
   if((m=/^grade:(\d)$/.exec(x))){if(+m[1]>G.grade){G.grade=+m[1];return 'You’re '+BD.GRADES[G.grade].toLowerCase()+' now';}return '';}
@@ -95,7 +96,7 @@ BD.scene=function(){var G=BD.G,c=G&&G.cur;if(!c)return null;var s=BD.SCENES[c.s]
 BD.choose=function(i,res){var G=BD.G,c=G.cur,s=BD.SCENES[c.s],k=s.nodes[c.n].c[i];if(!k||!BD.is(k.if))return null;
   if(BD.fightOf(k)&&!res)return {fight:BD.fightOf(k)};if(k.lose&&!res)res=R()<BD.odds(k)?'win':'lose';
   var to=k.lose&&res==='lose'?k.lose:k.to,chips=k.fx.map(BD.fx).filter(Boolean),r=k.lose&&!BD.fightOf(k)&&res==='lose'?'':BD.say(k.r);
-  if(to==='end'){G.done[c.s]=G.week+1;G.cur=/^o_/.test(c.s)?{s:G.side==='curse'?'arrivec':'arrive',n:null}:/^w_/.test(c.s)?{s:'world',n:null}:null;if(c.s==='wake')BD.reveal();BD.save();return {end:1,r:r,chips:chips,s:s};}
+  if(to==='end'){G.done[c.s]=G.week+1;G.cur=/^o_/.test(c.s)?{s:G.side==='curse'?'arrivec':'arrive',n:null}:/^w_/.test(c.s)?{s:'world',n:null}:s.then?{s:s.then,n:null}:null;if(c.s==='wake')BD.reveal();BD.save();return {end:1,r:r,chips:chips,s:s};}
   if(BD.fightOf(k))r='';c.n=to;c.r=r;c.chips=chips;BD.save();return {r:r,chips:chips,res:res};};
 BD.start=function(id){BD.G.cur={s:id,n:null};BD.save();};
 /* ---- the weeks ---- */
@@ -108,7 +109,7 @@ BD.hang=function(w){var G=BD.G;if(G.act<1)return null;G.act--;var r=[BD.fx('bond
 /* events in which time stands still wait at the end of a week (friday). Scenes with a week come by themselves at the beginning of one */
 BD.friday=function(){var G=BD.G;return Object.keys(BD.SCENES).filter(function(s){var x=BD.SCENES[s];return x.friday!=null&&x.friday<=G.week&&!G.done[s];}).sort(function(a,b){return BD.SCENES[a].friday-BD.SCENES[b].friday;})[0]||null;};
 BD.knock=function(){var G=BD.G;return Object.keys(BD.SCENES).filter(function(s){var x=BD.SCENES[s];return x.week!=null&&x.week<=G.week&&!G.done[s]&&BD.is(x.when);}).sort(function(a,b){return BD.SCENES[a].week-BD.SCENES[b].week;})[0]||null;};
-BD.LAST=19;
+BD.LAST=23;
 BD.spend=function(){BD.G.act=Math.max(0,BD.G.act-1);BD.save();};
 BD.train=function(k){var G=BD.G;if(G.act<1)return null;G.act--;G.used.train=(G.used.train||0)+1;var r=[BD.fx(k+'+1'),BD.fx('xp+22')].filter(Boolean);BD.save();return r;};
 BD.rest=function(){var G=BD.G;if(G.act<1)return null;G.act--;G.hp=Math.min(1,G.hp+.5);BD.save();return ['You feel better'];};
