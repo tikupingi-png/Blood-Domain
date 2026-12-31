@@ -16,7 +16,7 @@ BD.pack({
 o_gojo:{t:'The Quiet House',bg:'house',b:`
 # a
 There are sixty-one people living in the house of the Gojō, and at dinner all of them look at the same empty chair. He hasn’t sat on it for nine years. Every evening somebody dusts it.
-?six| You were born with blue eyes. When the midwife saw them she put you down again, very carefully, and went to fetch somebody. There’s only ever one pair of them in the world. There’s already one pair of them in the world.
+?six| You’ve got blue eyes, and nobody in the house can look into them for long. There’s only ever one pair of them in the world. There’s already one pair of them in the world.
 ?!six| You’ve got ordinary eyes. Nobody’s ever said that it’s a pity. They’ve said it by not saying it, for fifteen years.
 Today he’s come. He’s sitting on the kitchen table and eating the sweets that were meant for the ancestors.
 > “Those are for the dead.” => “They won’t mind,” says Satoru Gojō with his mouth full. “I asked.” -> b
@@ -38,7 +38,7 @@ o_zenin:{t:'The Yard',bg:'house',b:`
 # a @naobito
 They test you in the yard, in front of everybody. It’s cold, and the old man on the veranda’s got a bottle and a cartoon on. He doesn’t turn the sound down.
 ?tech:none| “So there’s nothing in {him} at all,” says an uncle. He doesn’t even lower his voice. You’ve been carrying his rice in for years. “Then {he} can go into the kitchen.”
-?tech:shadows| You put your hands together, and two dogs come out of your shadow. It gets so quiet that you can hear the cartoon. Ten Shadows. You can see them all working out who’s going to hate you, and in what order.
+?tech:shadows| You put your hands together, and two dogs come out of your shadow. They’ve known since that evening at the slide. It still gets so quiet that you can hear the cartoon. Ten Shadows. You can see them all working out who’s going to hate you, and in what order.
 ?!tech:none&!tech:shadows| “{T},” somebody writes down. The brush stops for a moment, and then goes on. It’s good enough. It’s the nicest thing that’s said all day.
 “Well, put something in the ring,” says Naobito Zenin, and drinks.
 > Bow, and step into the ring -> won / lost ; fight:gum
@@ -73,7 +73,7 @@ They find you under a shelf. The elder’s more worried about the shelf.
 o_inumaki:{t:'Notes at the Table',bg:'house',b:`
 # a
 At home nobody talks at meals. There’s a pad of paper next to the soy sauce. PASS THE RICE, it says there, in four different handwritings, on hundreds of sheets.
-?tech:speech| You were three when you told the neighbour’s dog to sit. It sat for two days. Since then your mother’s sewn a high collar onto everything you own.
+?tech:speech| When you were small you told the neighbour’s dog to sit. It sat for two days. Since then your mother’s sewn a high collar onto everything you own.
 ?!tech:speech| You haven’t got the technique. When they found out, your father said something out loud, for the first time in years. “Thank goodness,” he said. The glasses broke.
 Today there’s a new note under your bowl. THERE IS SOMETHING IN THE SCHOOL. NOBODY ELSE CAN SEE IT. PLEASE DO NOT BE BRAVE.
 > Write: I’LL ONLY LOOK. => Your mother reads it. She underlines ONLY. -> b
@@ -91,8 +91,8 @@ o_fushiguro:{t:'No Forwarding Address',bg:'city',b:`
 # a
 Your grandfather left the Zenin with one suitcase and never told them where to. In the flat there’s a drawer full of letters from them. RETURN TO SENDER, it says on every one, in three generations of handwriting.
 ?tech:none| You can’t see any curses without the old glasses from the drawer. But you once stopped a rolling delivery van. You put it back afterwards.
-?tech:shadows| When you were eight your shadow got up and barked. Your mother took one look at it, and then moved house with you the same night.
-?!tech:none&!tech:shadows| Since your birthday you’ve been able to do something that you can’t tell anybody at school about. {T}, it’s called. You know that from one of the letters.
+?tech:shadows| Since the evening when your shadow got up and barked, there’s been a packed suitcase standing next to the front door.
+?!tech:none&!tech:shadows| For years you’ve been able to do something that you can’t tell anybody at school about. {T}, it’s called. You know that from one of the letters.
 Tonight one of the letters is lying outside the door. This one’s been delivered by hand, and whatever delivered it is still in the stairwell.
 > Open the door -> won / lost ; fight:rent
 > Read the letter first => COME HOME, it says. It’s addressed to your grandfather. He’s been dead for eleven years. They haven’t noticed. -> won / lost ; fight:rent ; keep:letter
@@ -123,7 +123,7 @@ You miss the bus. Your grandmother finishes the thing off with the frying pan an
 o_kurogane:{t:'The Smithy',bg:'mountain',b:`
 # a @elder
 In your family you get a hammer at five, an anvil at ten, and at fifteen they put your arm in the fire. If it comes out black and whole, you’re one of them.
-?tech:iron| Yours came out black up to the shoulder. Your uncle cried, and said that it was the smoke.
+?tech:iron| Yours came out black up to the shoulder. After that evening at the slide nobody was surprised. Your uncle cried all the same, and said that it was the smoke.
 ?!tech:iron| Yours came out red. It hurt a lot, and that was it. “{T},” said your uncle after a while, as if he were reading out what’s on at the cinema in another town.
 There’s one last piece of work. In the oldest blade in the house there’s somebody inside, and he’s woken up.
 > Pick up the blade -> won / lost ; fight:cold
@@ -168,7 +168,7 @@ You wake up on something warm and black and white. “Don’t move,” says the 
 > “You’re a panda.” => “Everybody starts with that,” says Panda. -> end ; school:tokyo ; body+1 ; keep:panda ; log:A panda drove you to school.`},
 o_found:{t:'Somebody at the Vending Machine',bg:'city',b:`
 # a
-It started at the swimming lesson, or on the bus, or in your grandmother’s garden. You tell it differently every time. The end’s always the same: afterwards nobody sat next to you any more.
+If anybody asks you how it started, you tell it differently every time: at the swimming lesson, or on the bus. Never the thing with the slide. The end’s always the same: afterwards nobody sat next to you any more[miostays?, apart from Mio|].
 {T}. You don’t know that it’s called that. You call it “the thing”, and you do it only when nobody’s looking.
 Tonight somebody’s looking. At the end of the street, next to a vending machine, there’s a very tall man with white hair and a bandage over his eyes. He can’t possibly see you. He’s waving.
 > Run => You run for four streets. He’s leaning on the next vending machine. “Peach or grape?” he asks. -> b ; keep:peach
@@ -189,7 +189,7 @@ He flicks it with one finger. There’s a hole in the wall, and in the wall behi
 > “Can you teach me that?” => “The finger, no,” he says. “The rest, yes.” -> end ; school:tokyo ; body+1 ; log:Satoru Gojō found you next to a vending machine.`},
 o_alone:{t:'Nobody Else Can See It',bg:'city',b:`
 # a
-Since you were eleven you’ve known that there’s something sitting in the lost property office at the station. You’ve told four grown-ups about it. The fourth one gave you a leaflet.
+[map?It’s number forty-one on your map: since|Since] you were eleven you’ve known that there’s something sitting in the lost property office at the station. You’ve told four grown-ups about it. The fourth one gave you a leaflet.
 So you did it yourself. The first one took you a whole night. By now you’re at number nine. You write them down in an exercise book from maths, with the date and what hurts.
 You call what you can do by a name that you made up when you were twelve. It’s embarrassing. The right name, you’ll hear later, is {T}.
 > Tonight: the station => You’ve got a torch, plasters and a return ticket. You always buy a return ticket. It’s for luck. -> won / lost ; fight:lost

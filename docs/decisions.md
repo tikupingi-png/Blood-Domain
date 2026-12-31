@@ -33,6 +33,9 @@
 - **Culling Game** (the player): as an event later on, with sorcerers you fight for points. Canon: it’s in 2018, so it belongs to the generation of the series.
 - **Rolls** (the player): a new life deals you a clan and a technique, and you’ve got three rolls to change them. The better you lived, the more rolls the next life gets. A clan’s own technique comes up more often in that clan; without a clan Limitless is very rare. Only the Gojō clan can roll the Six Eyes. The chances are shown openly.
 - **Code “God”** (the player): for testing. You pick clan, technique and Six Eyes yourself. The repository is public, so it can be read there; it goes or gets hidden before a real release.
+- **From birth on, a year at a time** (the player): a life begins in March 2003. Every year has one moment and leaves a pencil mark on the doorpost. From the second life on (or with “God”) it can be skipped.
+- **The awakening** (the player: “a kind of movement of the world”): some time between four and seven time stands still, and the technique shows itself, with a scene of its own for each of the twelve. The world reacts, and more so the rarer it is. The technique is rolled there; rolls that weren’t used for the clan are kept for it.
+- **You can lose something as a child** (the player, as understood): at ten, whatever you choose, something’s gone for good: Mio, or her memory of you, or your mother’s tune. It comes back in July 2018.
 - **Your own beginning** (the player): clan and technique decide how you come to the school. Your clan sends you, Gojō finds you, or you fight curses alone until somebody recruits you.
 - **Two schools** (the player): Tokyo and Kyoto.
 - **Sorcerer or curse user** is chosen at the start (the player).
