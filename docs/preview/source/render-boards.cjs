@@ -15,5 +15,9 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
      },{theme,screen});
      fs.writeFileSync(path.join(__dirname,'..',theme+'-'+screen+'.png'),Buffer.from(buf,'base64'));
    }
+   for(const theme of ['redline','votive']){
+     const base=path.join(__dirname,'..',theme);
+     require('node:child_process').execFileSync('convert',[base+'-life.png',base+'-fight.png',base+'-skills.png','+append',base+'.png']);
+   }
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});

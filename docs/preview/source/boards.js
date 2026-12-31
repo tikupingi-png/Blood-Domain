@@ -285,7 +285,7 @@ function board(c,theme,screen) {
       stats(298);
       rect(19,338,352,29,'#221820');icon('pin',34,352,.63,red);
       cap('Tokyo Jujutsu High',49,356,10,white,'left',1.14);
-      cap('Age 16',356,356,10,muted,'right',1);
+      cap('Age 15',356,356,10,muted,'right',1);
       title('This week',18,406,24);line(132,399,370,399,'#613440');
       c.save();c.clip(new Path2D('M19 419H370V546L355 561H19Z'));classroom(419,143);c.restore();
       path('M19 419H370V546L355 561H19Z',null,'#9b3938',1);
@@ -307,7 +307,7 @@ function board(c,theme,screen) {
       rect(0,213,390,87,grad(0,213,0,300,'#12060800','#10080b'));
       title('Ren Kamo',195,313,39,white,'center');
       for(const x of [64,326]){line(x-13,302,x+13,302,'#966345');diamond(x,302,2.4,gold,gold)}
-      label('Grade 3   ·   Blood Manipulation   ·   Age 16',195,338,13,gold,500,'center');
+      label('Grade 3   ·   Blood Manipulation   ·   Age 15',195,338,13,gold,500,'center');
       stats(373);
       line(19,408,371,408,'#613231');
       cap('This week',19,436,11,gold);label('2 actions left',370,436,13,muted,500,'right');
@@ -379,7 +379,7 @@ function board(c,theme,screen) {
       cap('Your move',20,501,11,white);
       line(117,496,370,496,'#64303b')
     }
-    const actions=[['pierce','Piercing Blood','32 damage  ·  Ignores guard','18 CE'],['cut','Slicing Exorcism','19 damage  ·  Bleed for 2 turns','12 CE'],['arrows','Flowing Red Scale','+20% speed for 3 turns','10 CE']];
+    const actions=[['pierce','Piercing Blood','92 damage  ·  Breaks guard','32 CE'],['cut','Slicing Exorcism','17 damage  ·  4 bleed per turn','10 CE'],['bind','Crimson Binding','10 damage  ·  65% chance to pin','12 CE']];
     actions.forEach(([id,n,info,cost],j)=>{
       const y=y0+33+65*j;
       const f=grad(19,0,369,0,j===0?'#56131e':B?'#351418':'#28171e',B?'#1a0d11':'#171217');
@@ -397,7 +397,7 @@ function board(c,theme,screen) {
       if(B){rect(x,721,169,48,'#281116');line(x,721,x+169,721,'#ab724d')}
       else band(x-1,721,171,48,'#22191f','#564148');
       icon(i?'guard':'fists',x+33,745,.88,white);
-      label(i?'Guard':'Strike',x+52,742,14);label(i?'Block 50%':'12 damage',x+52,759,11,muted,500)
+      label(i?'Guard':'Strike',x+52,742,14);label(i?'Recover 8% CE':'15 damage',x+52,759,11,muted,500)
     }
     line(20,791,369,791,B?'#623838':'#493040');icon('book',31,815,.67,muted);
     label('Battle log',51,820,13,muted,500);label('Retreat',350,820,13,muted,500,'right');icon('right',363,815,.6,muted)
@@ -416,17 +416,21 @@ function board(c,theme,screen) {
     cap('Innate technique',20,85,10,B?gold:red);
     title('Blood Manipulation',18,119,B?27:29,white,'left',256);
     if(B)diamond(336,93,26,'#bd794f','#49101a');else band(287,75,84,43,'#a80d20');
-    label('2 SP',B?336:328,102,17,white,700,'center');
-    const items=B?[['life','Blood control',195,185],['cut','Slicing',103,274],['arrows','Red Scale',287,274],['charge','Convergence',195,355],['pierce','Piercing Blood',101,455],['bind','Binding',288,455]]:[
-      ['life','Blood control',91,187],['cut','Slicing',285,245],['arrows','Red Scale',91,303],['charge','Convergence',285,355],['pierce','Piercing Blood',91,448],['bind','Binding',285,462]
+    label('6 CP',B?336:328,102,17,white,700,'center');
+    const items=B?[['cut','Slicing Exorcism',195,185],['bind','Binding',103,274],['arrows','Red Scale',287,274],['charge','Convergence',195,355],['pierce','Piercing Blood',101,455],['life','Domain',288,455]]:[
+      ['cut','Slicing Exorcism',91,187],['bind','Binding',285,245],['arrows','Red Scale',91,303],['charge','Convergence',285,355],['pierce','Piercing Blood',91,448],['life','Domain',285,462]
     ];
-    const link=(i,j,active)=>{
-      const [,,x,y]=items[i],[,,X,Y]=items[j];
-      let d=B?'M'+x+' '+y+'Q'+(X===195?x:X)+' '+(Y===355?Y:y)+' '+X+' '+Y:
-        'M'+x+' '+y+'L'+(x+X)/2+' '+y+' '+(x+X)/2+' '+Y+' '+X+' '+Y;
-      path(d,null,black,6);if(!active)c.setLineDash([5,4]);path(d,null,active?(B?gold:red):'#9d7e78',active?2:1.6);c.setLineDash([])
-    };
-    link(0,1,true);link(0,2,true);link(1,3,true);link(3,4,true);link(3,5,false);if(B)link(2,3,true);
+    const links=B?[
+      'M195 185Q103 185 103 274','M103 274Q195 225 287 274',
+      'M287 274Q287 355 195 355','M195 355Q101 355 101 455','M101 455H288'
+    ]:[
+      'M91 187H189V245H285','M285 245H189V303H91',
+      'M91 303H189V355H285','M285 355H189V448H91','M91 448H189V462H285'
+    ];
+    links.forEach((d,i)=>{
+      path(d,null,black,6);if(i===4)c.setLineDash([5,4]);
+      path(d,null,i===4?'#9d7e78':B?gold:red,2);c.setLineDash([])
+    });
     items.forEach(([id,t,x,y],i)=>{
       const sel=i===4,un=i<4,col=sel?white:un?B?gold:red:'#8c7a77';
       if(sel)glow(x,y,62,'#ca2034');
@@ -447,13 +451,13 @@ function board(c,theme,screen) {
     const panel=grad(0,527,0,748,B?'#341116':'#28141e',black);
     rect(0,527,390,227,panel);line(0,527,390,527,B?gold:red,1.3);
     if(B)diamond(195,527,3.8,gold,gold);else ink(22,524,68,6,red);
-    cap('Ready to learn',21,557,10,B?gold:red);cap('18 CE',367,558,11,cool,'right');
+    cap('Ready to learn',21,557,10,B?gold:red);cap('32 CE',367,558,11,cool,'right');
     title('Piercing Blood',19,593,B?29:32);
-    label('Fire a compressed stream of blood.',21,620,15,white,500);
-    label('Deals 32 damage and ignores guard.',21,641,15,white,500);
+    label('Pierce their guard with compressed blood.',21,620,15,white,500);
+    label('92 base damage. Inflicts 6 bleed per turn.',21,641,15,white,500);
     icon('check',30,669,.64,B?gold:red,2.5);
     label('Convergence learned',46,674,13,muted,500);
-    cta(699,'Unlock  ·  2 SP');nav('tree')
+    cta(699,'Unlock  ·  6 CP');nav('tree')
   }
   rect(0,0,390,844,black);
   if(screen==='life')life();else if(screen==='fight')fight();else tree();
