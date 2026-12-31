@@ -253,7 +253,7 @@ It’s got snow on it, and it’s hardly bigger than a dog. It’s over quickly.
 > Go back in => “Who was it?” asks the smallest one. “Wrong address,” you say. In the morning the grown-ups come home. Not all of them. -> end ; mark:On Christmas Eve you went outside and shut the door behind you.`},
 
 /* ---- 2018: what became of Mio ---- */
-mio1:{t:'Nine Notes',bg:'city',b:`
+mio1:{t:'Nine Notes',week:6,when:'mio',bg:'city',b:`
 # a
 It’s July. You’ve been told to change trains, and the platform’s so hot that the air’s bending. Somebody’s sitting on the bench with one red glove on. In July.
 ?mioforgot| It’s Mio. She looks at you, very politely. “Excuse me,” she says, “is this the right platform for the sea?” She doesn’t know who you are. Of course she doesn’t. He took it all with him.

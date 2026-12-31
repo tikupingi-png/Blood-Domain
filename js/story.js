@@ -331,7 +331,7 @@ Uncle Nakano’s fallen asleep over the till. In the open drawer there’s a sch
 # b @nakano
 “They apologised,” he says. “In writing. There was a spelling mistake in it.” He gives you a bag of liquorice, and he fills it right up to the top. “Check the form. Always check the form yourself.”
 > Eat one => It’s really quite horrible. You take another. -> end ; control+1 ; keep:form ; bond:nakano+1 ; log:Uncle Nakano used to be a sorcerer. He told you to check the form yourself.`},
-mei1:{t:'Your Price',bg:'city',b:`
+mei1:{t:'Your Price',week:4,bg:'city',b:`
 # a @mei
 A woman with a long braid over her face is sitting on the railing. There are crows on both sides of her, and they’re all looking at you. “{N},” says Mei Mei. “I’ve had you valued.”
 She shows you a slip of paper. It’s got a number on it. It’s lower than you’d hoped, and more exact.
@@ -427,7 +427,7 @@ It shuts you in for an hour. You can hear the trolley with the tea, there and ba
 
 /* ======== the first time-frozen event ======== */
 BD.pack({
-sendai:{t:'The Night in Sendai',bg:'pool',event:1,b:`
+sendai:{t:'The Night in Sendai',friday:2,bg:'pool',event:1,b:`
 # a
 Friday, 22 June 2018, twenty to nine in the evening.
 ?side:sorcerer| Something’s been stolen at Sugisawa Third High School, or found, or lost. The telephone in the boiler room isn’t very clear about it. A special grade object. A finger. They’ve sent Fushiguro for the finger.

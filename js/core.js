@@ -99,17 +99,19 @@ BD.choose=function(i,res){var G=BD.G,c=G.cur,s=BD.SCENES[c.s],k=s.nodes[c.n].c[i
   if(BD.fightOf(k))r='';c.n=to;c.r=r;c.chips=chips;BD.save();return {r:r,chips:chips,res:res};};
 BD.start=function(id){BD.G.cur={s:id,n:null};BD.save();};
 /* ---- the weeks ---- */
-BD.people=function(){var G=BD.G;return Object.keys(BD.WHO).filter(function(w){return BD.WHO[w].side===G.side&&BD.WHO[w].talk;}).map(function(w){var n=BD.WHO[w].talk.filter(function(s){return !G.done[s]&&(!BD.SCENES[s].when||BD.is(BD.SCENES[s].when));})[0];return {id:w,s:n||null};});};
-BD.jobs=function(){var G=BD.G,L=Object.keys(BD.SCENES).filter(function(s){var x=BD.SCENES[s];return x.job&&!G.done[s]&&(!x.side||x.side===G.side)&&x.job<=G.grade+2;});return L.sort(function(a,b){return BD.SCENES[a].job-BD.SCENES[b].job;}).slice(0,G.f.mei?3:2);};
+BD.people=function(){var G=BD.G;return Object.keys(BD.WHO).filter(function(w){return BD.WHO[w].side===G.side&&BD.WHO[w].talk&&BD.is(BD.WHO[w].when);}).map(function(w){var n=BD.WHO[w].talk.filter(function(s){return !G.done[s]&&(!BD.SCENES[s].when||BD.is(BD.SCENES[s].when));})[0];return {id:w,s:n||null};});};
+BD.jobs=function(){var G=BD.G,L=Object.keys(BD.SCENES).filter(function(s){var x=BD.SCENES[s];return x.job&&!G.done[s]&&(!x.side||x.side===G.side)&&x.job<=G.grade+2;});return L.sort(function(a,b){return (BD.SCENES[a].job-BD.SCENES[b].job)*(G.grade>1?-1:1);}).slice(0,G.f.mei?3:2);};
 /* always possible: go out at night and see what's there. The place decides how strong it is */
 BD.PLACES=[['An empty playground',0],['A multi-storey car park',1],['An underpass',1],['A night bus',2],['An exam centre',2],['An emergency room',3]];
-BD.patrol=function(){var G=BD.G,p=BD.PLACES[(G.week*2+G.act+G.wins)%BD.PLACES.length],L=G.grade?['cold','green','rent','locker']:['gum','lost','number'];return {place:p[0],fear:p[1],foe:L[(G.week+G.act)%L.length],pay:(G.grade?3000:1500)+p[1]*900};};
+BD.patrol=function(){var G=BD.G,p=BD.PLACES[(G.week*2+G.act+G.wins)%BD.PLACES.length],L=G.grade>1?['wash','lift','song','rent']:G.grade?['cold','green','rent','locker']:['gum','lost','number'];return {place:p[0],fear:p[1],foe:L[(G.week+G.act)%L.length],pay:(G.grade>1?5000:G.grade?3000:1500)+p[1]*900};};
 BD.hang=function(w){var G=BD.G;if(G.act<1)return null;G.act--;var r=[BD.fx('bond:'+w+'+1'),BD.fx('heal:15')];BD.save();return r;};
-BD.EVENT=2; // the week that ends with the night in Sendai
-BD.LAST=11;
+/* events in which time stands still wait at the end of a week (friday). Scenes with a week come by themselves at the beginning of one */
+BD.friday=function(){var G=BD.G;return Object.keys(BD.SCENES).filter(function(s){var x=BD.SCENES[s];return x.friday!=null&&x.friday<=G.week&&!G.done[s];}).sort(function(a,b){return BD.SCENES[a].friday-BD.SCENES[b].friday;})[0]||null;};
+BD.knock=function(){var G=BD.G;return Object.keys(BD.SCENES).filter(function(s){var x=BD.SCENES[s];return x.week!=null&&x.week<=G.week&&!G.done[s]&&BD.is(x.when);}).sort(function(a,b){return BD.SCENES[a].week-BD.SCENES[b].week;})[0]||null;};
+BD.LAST=19;
 BD.spend=function(){BD.G.act=Math.max(0,BD.G.act-1);BD.save();};
 BD.train=function(k){var G=BD.G;if(G.act<1)return null;G.act--;G.used.train=(G.used.train||0)+1;var r=[BD.fx(k+'+1'),BD.fx('xp+22')].filter(Boolean);BD.save();return r;};
 BD.rest=function(){var G=BD.G;if(G.act<1)return null;G.act--;G.hp=Math.min(1,G.hp+.5);BD.save();return ['You feel better'];};
-BD.nextWeek=function(){var G=BD.G;if(G.week===BD.EVENT&&!G.done.sendai){BD.start('sendai');return 'event';}if(G.week>=BD.LAST)return 'stop';
-  if(G.act){BD.gain(8*G.act);}G.week++;G.act=2;G.hp=Math.min(1,G.hp+.25);if(G.week>=4&&!G.done.mei1){BD.start('mei1');return 'scene';}if(G.week>=6&&G.f.mio&&!G.done.mio1){BD.start('mio1');return 'scene';}BD.save();return 'week';};
+BD.nextWeek=function(){var G=BD.G;var ev=BD.friday(),kn;if(ev){BD.start(ev);return 'event';}if(G.week>=BD.LAST)return 'stop';
+  if(G.act){BD.gain(8*G.act);}G.week++;G.act=2;G.hp=Math.min(1,G.hp+.25);kn=BD.knock();if(kn){BD.start(kn);return 'scene';}BD.save();return 'week';};
 })();

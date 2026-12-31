@@ -29,7 +29,7 @@ F.act=function(a,o){var f=F.f,G=BD.G,p=f.p,q=f.q,ev=[],stop=0,g=0,dod=0,free=0,m
       var d=dmg(f,v,{brk:bf});say(bf?'Black Flash!':d>v*1.2?'That one went right in.':'You hit them.',bf?'flash':'hit',d);if(plan0==='tech'&&f.e.tech.ans==='strike'&&!pinned){stop=1;say('You’ve interrupted them.','good');}}
   else if(a==='guard'){g=1;p.ce=Math.min(p.cmax,p.ce+Math.round(p.cmax*.08));}
   else if(a==='dodge')dod=1;
-  else if(a==='read'){f.read=Math.max(f.read,99);if(BD.sum('read'))free=1;say(f.e.human?'You’re watching her feet.':'Now you know what it’s made of: '+f.e.tech.n+'. '+f.e.tech.d,'good');f.open=1;}
+  else if(a==='read'){f.read=Math.max(f.read,99);if(BD.sum('read'))free=1;say(f.e.look?f.e.look:'Now you know what it’s made of: '+f.e.tech.n+'. '+f.e.tech.d,'good');f.open=1;}
   else if(a==='tell'){if(f.told)return [];f.told=1;free=1;say('You explain your technique out loud. It gets stronger for it, and now they know it, too.','good');}
   else if(a==='breath'){p.ce=Math.min(p.cmax,p.ce+Math.round(p.cmax*.3));say('You breathe. It comes back.','good');}
   else if(a==='rct'){var rc=BD.cost(26);if(p.ce<rc||!BD.sum('rct'))return [];p.ce-=rc;var h=Math.round(p.max*.35);p.hp=Math.min(p.max,p.hp+h);say('Minus times minus. It closes.','heal',h);}
@@ -69,7 +69,7 @@ F.act=function(a,o){var f=F.f,G=BD.G,p=f.p,q=f.q,ev=[],stop=0,g=0,dod=0,free=0,m
     else if(p.hp>0&&p.hp<p.max*.25&&BD.sum('wind')&&!f.winded){f.winded=1;var w=Math.round(p.max*.33);p.hp=Math.min(p.max,p.hp+w);say('Second wind.','heal',w);}}
   if(q.hp<=0)return end('win');
   if(p.hp<=0)return end('lose');
-  function end(r){f.over=r;var x=f.e.hp;G.hp=r==='win'?Math.max(.15,p.hp/p.max):.2;if(!f.o.dry){if(r==='win'){G.wins++;var up=BD.gain(Math.round(x*.42));if(up)say('Level '+G.lv+'. You’ve got '+(up>1?up+' new Curse Points':'a new Curse Point')+'.','good');}else BD.gain(10);if(f.flash&&!G.f.flash){G.f.flash=1;BD.log('Your first Black Flash.');}}say(r==='win'?(f.e.human?'She holds up both hands.':'It’s falling apart.'):'Everything goes dark.',r==='win'?'good':'bad');BD.save();f.last=ev;return ev;}
+  function end(r){f.over=r;var x=f.e.hp;G.hp=r==='win'?Math.max(.15,p.hp/p.max):.2;if(!f.o.dry){if(r==='win'){G.wins++;var up=BD.gain(Math.round(x*.42));if(up)say('Level '+G.lv+'. You’ve got '+(up>1?up+' new Curse Points':'a new Curse Point')+'.','good');}else BD.gain(10);if(f.flash&&!G.f.flash){G.f.flash=1;BD.log('Your first Black Flash.');}}say(r==='win'?(f.e.bye?f.e.bye:'It’s falling apart.'):'Everything goes dark.',r==='win'?'good':'bad');BD.save();f.last=ev;return ev;}
   return done(0);
   function done(same){if(!same){f.n++;p.ce=Math.min(p.cmax,p.ce+Math.round(p.cmax*.06)+BD.sum('regen'));f.pinned=0;if(q.lock)q.lock--;if(f.pin>0){f.pin--;f.pinned=1;}plan(f);}f.last=ev;return ev;}};
 F.domCost=function(){return BD.G.tech==='none'?0:BD.cost(Math.round(BD.maxCe()*.6));};

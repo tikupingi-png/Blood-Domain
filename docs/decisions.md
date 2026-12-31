@@ -77,7 +77,7 @@ Moments in which time stands still. You’re somewhere else each time, with your
 | When | What | In the game |
 | --- | --- | --- |
 | June | The finger at Sugisawa Third High School | In the first version: The Night in Sendai |
-| September | Junpei and Mahito, then the Goodwill Event | Next |
-| 31 October | Shibuya | Later |
+| September | Junpei and Mahito, then the Goodwill Event | In: Seat F7, and The Black Curtain. The exact days are ours, the series only says September |
+| 31 October | Shibuya | Next |
 | November | The Culling Game begins, the Zenin clan is wiped out | Later |
 | 24 December | Shinjuku | Later |
