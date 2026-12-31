@@ -1,0 +1,80 @@
+# Blood Domain: what’s been decided
+
+- **The name is Blood Domain**, chosen by the player on 31 December.
+- **The canon timeline is the backbone** (the player). Every big moment of it becomes an event in which time stands still while you play it.
+- **The start: June 2018, when Yūji’s story begins** (the player). Earlier and later times come afterwards.
+- **You aren’t at Yūji’s side** (the player): normally you have a life of your own while his story goes on. You meet it from another place, with your own people and your own missions.
+- **A game of its own**, not a part of Shindai. A life simulator like Shindai: a life, a family, heirs.
+- **Two sides to play:** a sorcerer from Jujutsu Tech, or a curse user (chosen by the player).
+- **Lineages:** the families of the known characters, to be born into: Gojō, Okkotsu, Zenin, Inumaki and Kamo. To be worked out: what each one passes down. From the series: Gojō has Limitless and the Six Eyes, Zenin has Ten Shadows and Projection Sorcery, Inumaki has Cursed Speech, Kamo has Blood Manipulation. Copy is Yūta Okkotsu’s own technique, so his family needs an idea.
+- **More lineages** (added by the player): Fushiguro, an outcast branch of the Zenin; Kugisaki, from the countryside, with the Straw Doll Technique; and for the older eras Sugawara, Fujiwara and Abe.
+- **Clans of our own**, invented for this game (wanted by the player). Two examples of the style, not final: Kurogane, who harden their bodies into cursed steel, and Mizuchi, who control cursed water.
+- **The look: dark red** (chosen by the player), a look of its own and not the one Shindai has. Ink black behind it is only an idea. A good layout comes before anything else gets built; the first step is a picture of the main screen for the player to judge.
+- **Quests are the heart of it** (the player: “this game should be more on quest”), more than in Shindai. The years between them are the frame, not the main thing.
+- **Six Eyes and other rare gifts** can be had, by chance (the player). Rare in the world, but not that hard for the player to get: “The players still need to have fun.” Suggestion: credits raise the chance with every good life, and after a few good ones it’s certain, so nobody goes empty-handed for ever.
+- **Credits** (the player: “If you have a good life, then you get more credits”): a finished life pays credits, a good one more. They go into the chance of a rare gift such as the Six Eyes in the next life. They can also give the heir a boost (the player), for example a head start in training, a tool of the family or better numbers at birth. The heir chooses what to spend them on.
+- **A map of tiles** (the player: “tiles”): read as Japan as a map, made of a thousand tiles or more. The number still has to be confirmed.
+- **Grades from 4 up to Special Grade**, with promotions after big missions (the player). Somebody has to recommend you first, then you may take the exam.
+- **Real fights** (the player: “I want like a real war … I want a real fight”). Not the system that Shindai has.
+- **A weapon system of its own, not the one from Shindai** (the player doesn’t like that one): good-looking weapons that cost money, with moves of their own, and that make your other moves stronger.
+- **Cursed tools do something different** (the player): each one changes the fight or weakens the enemy, instead of only hitting harder. See `docs/story-plan.md`, Cursed tools.
+- **Every sorcerer has a different domain expansion** (the player). The known characters have theirs from the series. Suggestion for your own: it grows out of your life, from three things: your technique, the place that marked you most, and one rule that you choose yourself when it opens for the first time. So no two lives have the same one.
+- **“Insane animations” for domain expansions** (the player): every domain has an animation of its own that fills the screen. Who makes them (Codex, or generated clips as for Shindai) and in what style is open. Before the first one gets built, the player sees a sample.
+- **Six Eyes in Gojō’s time** (the player): you can have them if you’re Gojō’s twin. It has to make sense, and it does: jujutsu treats twins as one person (canon: Maki and Mai), so there’s still only “one” pair of Six Eyes. Suggestion: that’s also the price, because each twin holds the other back.
+- **Curse user side** (the player): you can join groups, Getō’s in his time, and different groups in other eras.
+- **Choices** (the player: “Obviously, that’s the most important stuff and the biggest”): whom you kill and whom you spare changes how the story goes on, for your heirs as well.
+- **Canon characters react to you** (the player): it has to make sense, and it has to matter. Somebody you helped remembers it, and somebody you crossed comes for it.
+- **Romance** (the player): a real romance system, a better version than the one in Shindai. The family line comes out of it. Suggestions: people fall for each other through what they’ve been through together and not through a meter, they can say no, they have their own plans, and a relationship can go wrong for good. The rules of Shindai stay: teens only with teens and innocent, never an adult with a minor, adults fade to black.
+- **Length of a life** (the player): about half an evening.
+- **Your children** (the player): you can train them before they take over, and they get your abilities.
+- **Family tree** (the player): a screen with everybody, through all generations.
+- **Binding Vows** (the player): you give something up and get stronger for it. Suggestion: what you gave up is really gone, and breaking a vow costs more than it ever brought.
+- **Taming cursed spirits** (the player): with Getō’s technique (Cursed Spirit Manipulation) you can. For everybody else they’re enemies.
+- **Culling Game** (the player): as an event later on, with sorcerers you fight for points. Canon: it’s in 2018, so it belongs to the generation of the series.
+- **Rolls** (the player): a new life deals you a clan and a technique, and you’ve got three rolls to change them. The better you lived, the more rolls the next life gets. A clan’s own technique comes up more often in that clan; without a clan Limitless is very rare. Only the Gojō clan can roll the Six Eyes. The chances are shown openly.
+- **Code “God”** (the player): for testing. You pick clan, technique and Six Eyes yourself. The repository is public, so it can be read there; it goes or gets hidden before a real release.
+- **Your own beginning** (the player): clan and technique decide how you come to the school. Your clan sends you, Gojō finds you, or you fight curses alone until somebody recruits you.
+- **Two schools** (the player): Tokyo and Kyoto.
+- **Sorcerer or curse user** is chosen at the start (the player).
+- **Time:** week by week in 2018, year by year after Shinjuku. A quiet week passes with one tap.
+- **Fights:** turn by turn. You see what they’re up to, and the right answer is worth more than force. Built on the idea of the fights in Shindai, with cursed energy, techniques and domains.
+- **Black Flash:** luck decides whether the spark comes, timing decides whether you catch it.
+- **Skill tree** (the player, with the Roblox game Calamity as the example): Curse Points, a branch for every technique, a single step can be given back for money. The guides to Calamity could not be read from here, only their summaries in the search, so the shape of our tree is our own.
+- **The look is Codex’s job** (the player): modern, cool, closer to Jujutsu Kaisen. What’s there now is a first draft.
+- **Curses are stronger where people are scared** (talked about on the call, not confirmed in writing; it’s in the first version so it can be tried): a hospital is worse than a bus stop, and pays better.
+- **Cursed energy differs from person to person**: a starting amount from family and technique, and you raise it in the skill tree.
+- **Mei Mei** gives out paid jobs and takes her cut (proposal, from the call).
+- **Romance:** teenagers only with others of about the same age, and innocent. Adults only with adults, and the scene fades to black. No sex scenes.
+- **A codex in the game** (the player, as I understood it, to be confirmed): a book that fills up with the curses, techniques, domains and people you’ve met.
+- **For later** (ideas from the call, not confirmed in writing): heirs inherit scars and binding vows; Tokyo against Kyoto every year; save slots.
+- **Crafting cursed tools** (noted, not to be built yet): you make them yourself. Curses leave materials behind, and the materials decide the grade, up to grade 1. Special grade tools such as Playful Cloud only come from quests, or from raiding the Zenin armoury, which makes the clan your enemy.
+- **Real character stories**, like the quests in Shindai, and new people of our own next to the known ones.
+- **The characters of the series are in it**, and their families are what the lineages are made from (the player’s words: “the canon characters … take their lineages”).
+- **Kenjaku according to canon** (the player). The same goes for the other known characters: their bodies, dates and deaths as in the series.
+- **Different eras.** Ideas so far: the Heian era, the Meiji era, today.
+- **Could be carried over from Shindai:** lives and heirs, the event system with ways to end, fights where you read the enemy, the face maker.
+- **Would be new:** cursed techniques, domain expansions, the grades of sorcerers, curses as enemies.
+
+## Still open
+
+- The Six Eyes in 2018: the player wants Gojō’s twin. A twin would be 28 in 2018, and you begin at 15. In the first version nobody can explain your eyes, not even Gojō. Suggestion: that stays a mystery with a real answer later on. To be decided by the player.
+- Whether the biggest canon events stay fixed while single people, for example Nanami, can be saved if you’ve earned it (suggestion).
+- The order of the eras is suggested in `docs/story-plan.md`, not agreed yet.
+- Whether somebody can change sides during a life.
+- Which of the invented clans join the known families, and when.
+- How domain expansions, and binding vows work, and how heirs inherit techniques.
+- Which quests come first: see the suggestion in the story plan.
+- What makes a life good. Suggestion: quests finished, people saved, promises kept, the grade reached and what the family thinks of you; for a curse user the same with their own measure. Whether credits buy a better chance or the gift itself.
+- Rolls and heirs: does an heir roll for the clan as well, or only for the technique, since the family is already fixed? Suggestion: only the technique.
+
+## The canon timeline, 2018
+
+Moments in which time stands still. You’re somewhere else each time, with your own people.
+
+| When | What | In the game |
+| --- | --- | --- |
+| June | The finger at Sugisawa Third High School | In the first version: The Night in Sendai |
+| September | Junpei and Mahito, then the Goodwill Event | Next |
+| 31 October | Shibuya | Later |
+| November | The Culling Game begins, the Zenin clan is wiped out | Later |
+| 24 December | Shinjuku | Later |
