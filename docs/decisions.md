@@ -109,3 +109,10 @@ Moments in which time stands still. You’re somewhere else each time, with your
 - **Drawing:** all enemies, tools and places go through the same ink filter in `js/art.js`. Ten of the weakest enemies were drawn again.
 - **November:** if two events fall into the same week, there’s time for one thing in between. The dates of the series stay.
 - **Crafting** is still only a note.
+
+## Growing up, curses, own quests, hair (1 January)
+- **Training from childhood:** every year there's time for 0 to 3 things (`js/grow.js`). What you can practise depends on the family, the famous relative, the technique (once it's awake), Mio, age and money. Tired children learn less. From eight, if it's awake, you can go to a bad place alone: that's a real fight. What you practised most comes easier later (every third training counts double).
+- **Cursed Spirit Manipulation:** every curse is a move of its own, and has to be beaten and swallowed first. No exceptions. Two slots at the start, one more every three levels, ten at most from levels. Grade 3 from level 3, grade 2 from 8, grade 1 from 15, a special grade from 25 (`js/spirits.js`). People and the story's special grades can't be caught.
+- **Ten Shadows:** Nue, the toad and the elephant have to be beaten in the ritual before they can be learnt.
+- **Own quests** (`js/quests.js`): each one says why it's you. One for each of the twelve techniques, six from childhood, three from tools, two from people who died. Fights in them have a task, and the ending depends on whether you managed it.
+- **Hair:** 25 styles with pictures, 22 colours, a second colour as a streak or at the tips. Faces in old saves stay the same.
