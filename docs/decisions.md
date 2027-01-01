@@ -118,3 +118,5 @@ Moments in which time stands still. You’re somewhere else each time, with your
 - **Hair:** 25 styles with pictures, 22 colours, a second colour as a streak or at the tips. Faces in old saves stay the same.
 
 **1 January, pictures at the top:** “Remove that artwork at the top and add something colorful like the six eyes or smt else.” The black silhouettes with the red sun are gone. The title and the page headers show one of the Six Eyes, and scenes show techniques and domains in full colour (`js/view.js`).
+
+**Why a Gojō heir’s in Class B** (“I’m the heir of mf gojo clan why am I class b”): Satoru Gojō hid them there himself. The higher-ups can’t touch him, so they’d go for his heir, and Class A is the one they send to places that are much too big. He’ll take the sign down when the heir’s strong enough.

@@ -234,9 +234,20 @@ arrive:{t:'Class B',bg:'school',b:`
 ?school:tokyo| Tokyo Jujutsu High’s in the mountains and pretends to be a temple. The first years are being talked about everywhere: Fushiguro this, Fushiguro that. That’s Class A. It’s got one pupil.
 ?school:kyoto| Kyoto Jujutsu High’s got four hundred years of moss and nine rules about shoes. Everybody’s talking about Tōdō, who asked a visitor about his taste in women and then threw him through a wall. That’s the third years.
 You’re in Class B. It’s behind the boiler room. On the door there’s a sign that says STORAGE.
-“That’s an oversight,” says Kirishima. She’s your teacher. She’s got one arm, a grade 1, and a tomato plant that she’s introducing to you first. “It’s been one for eleven years.”
+?clan:gojo| You’re the heir of the Gojō. Sixty-one people stood at the gate when you left. In the corridor the second years bowed to you. And now you’re standing between four brooms and a boiler.
+?clan:zenin| At the Zenin there’s a room only for swords. You’d been told that they’d give you one here. They’ve given you a mop.
+?clan:kamo| Your clan sent a letter ahead, four pages long, about your blood. Somebody’s put it under the short leg of the table.
+?!clan:gojo| “That’s an oversight,” says Kirishima. She’s your teacher. She’s got one arm, a grade 1, and a tomato plant that she’s introducing to you first. “It’s been one for eleven years.”
+?clan:gojo| “That’s not an oversight,” says Kirishima. She’s your teacher. She’s got one arm, a grade 1, and a tomato plant that she’s introducing to you first. “For everybody else it is. For you it isn’t.”
+> ?clan:gojo| “I’m the heir of the Gojō clan. Why am I in Class B?” -> h
 > “Who else is in Class B?” -> b
 > Greet the tomato plant => “{N},” you tell it. Kirishima writes something down. You’ve got the feeling that it was a test. -> b ; bond:kiri+1
+# h @kiri
+“Look at the sign,” says Kirishima. “Whose handwriting’s that?” You know it. He signs birthday cards like that, three weeks late. Satoru Gojō wrote STORAGE on that door himself, on Sunday night, with his tongue between his teeth.
+“The old men upstairs can’t touch him,” she says. “So they’ve been waiting fifteen years for somebody they *can* touch, with the same name. Class A goes where they send it. And they’ve got a talent for sending children to places where there’s something much too big.”
+She taps on the list on the wall. BROOMS, 4. BUCKETS, 2. HEIR, 1. “Nobody upstairs has ever read a storage list.”
+> “So I’m hidden. With the buckets.” => “You’re the most expensive thing in this building,” says Kirishima. “You’ll be behaving like a bucket until you’re strong enough not to have to.” -> b ; keep:whyb ; control+1 ; pts+1 ; bond:kiri+1
+> “I don’t need to hide from anybody.” => “He said that you’d say that,” says Kirishima. She gives you an envelope. Inside there’s a drawing of you with a crown on and a very small cape. Under it: PROVE IT. THEN I’LL TAKE THE SIGN DOWN. S.G. -> b ; keep:whyb ; body+1 ; pts+1 ; bond:kiri+1
 # b @suzu
 “Shh,” says a girl under the table. She’s holding an empty jam jar up to the radiator, and screws the lid on. Then she holds it to your ear. It’s the radiator. It’s exactly the radiator.
 “Suzu Amamiya,” she says. “I can keep sounds. It’s not as good as it sounds.” She waits. “You can laugh there.”
@@ -247,6 +258,16 @@ In the doorway there’s a very large boy with a very small rucksack. “You cam
 “That’s us,” says Kirishima. “They send Class A when it matters. They send us when nobody’s noticed yet that it matters.”
 > “Good.” => “No,” says Kirishima. “But it’s Monday.” -> end ; bond:goro+1 ; keep:met ; log:You’re in Class B, behind the boiler room.
 > Sit down at the free desk => Somebody’s carved something into it. SORRY ABOUT THE DRAWER. The drawer’s stuck. -> end ; bond:goro+1 ; keep:met ; keep:drawer ; log:You’re in Class B, behind the boiler room.`},
+whyb:{t:'Brooms, Four. Heir, One.',bg:'school',week:1,when:'met&side:sorcerer&clan:gojo&!whyb&!shibuyadone',b:`
+# a @kiri
+You’ve been the heir of the Gojō for fifteen years, and for a while now you’ve been sitting between four brooms and a boiler. Nobody’s said a word about it. This morning you’ve had enough.
+> “I’m the heir of the Gojō clan. Why am I in Class B?” -> h
+# h @kiri
+“Look at the sign,” says Kirishima. “Whose handwriting’s that?” You know it. He signs birthday cards like that, three weeks late. Satoru Gojō wrote STORAGE on that door himself, on Sunday night, with his tongue between his teeth.
+“The old men upstairs can’t touch him,” she says. “So they’ve been waiting fifteen years for somebody they *can* touch, with the same name. Class A goes where they send it. And they’ve got a talent for sending children to places where there’s something much too big.”
+She taps on the list on the wall. BROOMS, 4. BUCKETS, 2. HEIR, 1. “Nobody upstairs has ever read a storage list.”
+> “So I’m hidden. With the buckets.” => “You’re the most expensive thing in this building,” says Kirishima. “You’ll be behaving like a bucket until you’re strong enough not to have to.” -> end ; keep:whyb ; control+1 ; pts+1 ; bond:kiri+1
+> “I don’t need to hide from anybody.” => “He said that you’d say that,” says Kirishima. She gives you an envelope. Inside there’s a drawing of you with a crown on and a very small cape. Under it: PROVE IT. THEN I’LL TAKE THE SIGN DOWN. S.G. -> end ; keep:whyb ; body+1 ; pts+1 ; bond:kiri+1`},
 arrivec:{t:'The Room Above the Shop',bg:'shop',b:`
 # a @rei
 There’s a room above the sweet shop with two mattresses, a hotplate, and a window that you can only open if you know it personally. “The left side’s mine,” says Rei. “The hotplate’s everybody’s. The bucket’s for the rain.”
