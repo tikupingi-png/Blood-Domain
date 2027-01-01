@@ -10,6 +10,7 @@ function rule(f,k){return f.e.rule&&f.e.rule.k===k&&!(f.q.lock>0);}
 F.rule=rule;
 F.start=function(id,o){var G=BD.G,e=BD.FOES[id],T=BD.TECHS[G.tech],m=BD.maxHp(),s=BD.sum;
   if(o&&o.fear)e=Object.assign({},e,{hp:Math.round(e.hp*(1+.12*o.fear)),at:e.at*(1+.07*o.fear)});
+  if(o&&o.tough)e=Object.assign({},e,{hp:Math.round(Math.max(e.hp,F.punch()*(6+.7*(o.fear||0)))),at:Math.max(e.at,m*(.14+.012*(o.fear||0)))});// ordinary work keeps up with you
   if(e.up)e=Object.assign({},e,{hp:Math.round(Math.max(e.hp,F.punch()*2*(e.up>1?6:4.4))),at:Math.max(e.at,m*(e.up>1?.26:.19))});// legends wait for you, and grow with you
   /* a nest on the map: what's had time to grow is measured against how strong you are, so it never gets harmless */
   if(o&&o.nest){var b=o.nest,y=F.punch()*2;e=Object.assign({},e,{n:o.nm||e.n,g:Math.min(e.g,[9,9,3,2,1][b]),hp:Math.round(Math.max(e.hp*[0,1,1.15,1.35,1.6][b],b>1?y*[0,0,3.8,5.8,8][b]:0)*(o.weak||1)),at:Math.max(e.at*[0,1,1.1,1.2,1.3][b],b>1?m*[0,0,.155,.245,.335][b]:0)});}

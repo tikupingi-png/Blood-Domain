@@ -45,7 +45,7 @@ var KH={yuji:'Sendai',junpei:'Kawasaki',nanami:'Setagaya',geto:'Chiba'},TO=['Nii
 function hash(s){var h=7;s=String(s);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%1000003;return h;}
 M.state=function(){var G=BD.G;if(!G)return null;if(!G.map)G.map={home:G.clan!=='none'&&M.seat[G.clan]!=null?M.seat[G.clan]:M.town(KH[G.kin]||TO[hash(G.name+G.tech)%TO.length]),at:[],tr:[],nest:[],wk:0};return G.map;};
 M.base=function(){var G=BD.G,m=M.state();return G.child?m.home:G.side==='curse'?M.town('Nakano'):M.school(G.school);};
-M.where=function(id){var a=AT[id]||BD.SCENES[id]&&(BD.SCENES[id].col||BD.SCENES[id].leg);if(!a)return null;if(a==='home')return M.state().home;if(a==='shop')return M.shop();if(a==='school')return M.school('tokyo');if(a[0]==='#')return M.seat[a.slice(1)];return M.town(typeof a==='string'?a:a[BD.G.school==='kyoto'&&BD.G.side!=='curse'?1:0]);};
+M.where=function(id){var a=AT[id]||BD.SCENES[id]&&(BD.SCENES[id].col||BD.SCENES[id].leg||BD.SCENES[id].at);if(!a)return null;if(a==='home')return M.state().home;if(a==='shop')return M.shop();if(a==='school')return M.school('tokyo');if(a[0]==='#')return M.seat[a.slice(1)];return M.town(typeof a==='string'?a:a[BD.G.school==='kyoto'&&BD.G.side!=='curse'?1:0]);};
 M.shop=function(){return M.town(BD.G.school==='kyoto'&&BD.G.side!=='curse'?'Kyoto':'Ueno');};
 /* a curse you could catch lives in the same place all year. Two out of three are within reach */
 M.lair=function(id){var h=hash(id+'z'),b=M.base(),T=Object.keys(M.TOWN).map(function(k){return M.TOWN[k].i;}),n=T.filter(function(i){return M.km(b,i)<=M.NEAR;});return h%3?n[h%n.length]:T[h%T.length];};
@@ -105,7 +105,7 @@ BD.CHANGES.push(['mapwon','You cleared places that nobody else went to','mapwon'
 /* ---- everything that's marked. k: m mission, o only for you, e story, c curse, h a curse that you could catch, s school, t shop, p people, g colony, x home, b bad place of a child ---- */
 M.LAYER={l:'legends',m:'missions',o:'missions',e:'missions',c:'curses',h:'curses',b:'curses',p:'people',s:'places',t:'places',x:'places',g:'places',y:'yours'};
 var PAT=['Setagaya','Kichijōji','Adachi','Ikebukuro','Hachiōji','Edogawa'],PAK=['Fushimi','Uji','Ōtsu','Arashiyama','Umeda','Nara'];
-M.night=function(){var G=BD.G,p=BD.patrol(),k=BD.PLACES.map(function(x){return x[0];}).indexOf(p.place);return M.town((G.school==='kyoto'&&G.side!=='curse'?PAK:PAT)[k]);};
+M.night=function(){var G=BD.G,p=BD.patrol();if(p.id)return M.where(p.id);var k=BD.PLACES.map(function(x){return x[0];}).indexOf(p.place);return M.town((G.school==='kyoto'&&G.side!=='curse'?PAK:PAT)[k]);};
 M.person=function(w){var G=BD.G,ky=M.school('kyoto'),tk=M.school('tokyo');return w==='rei'||w==='nakano'?M.town('Nakano'):w==='goro'?M.town(G.school==='kyoto'?'Kyoto':'Tachikawa'):w==='yuji'?G.done.sendai?tk:M.town('Sendai'):w==='junpei'?M.town('Kawasaki'):w==='nanami'?M.town('Tokyo Station'):w==='nobara'?G.week<4?M.town('Ichinoseki'):tk:w==='noritoshi'?ky:w==='naoya'?M.seat.zenin:/^(suzu|kiri)$/.test(w)?M.school(G.school):tk;};
 M.spots=function(){var G=BD.G,m=M.state(),L=[],S=BD.SCENES;function add(k,i,t,x,a,go,id,o){L.push(Object.assign({k:k,i:i,t:t,x:x,a:a,go:go,id:id},o));}
   if(G.child){var c=G.child;add('x',m.home,'Home',c.age<7?'You know every centimetre of it.':'There’s a light on in the kitchen.',null,null,'home');
@@ -115,7 +115,7 @@ M.spots=function(){var G=BD.G,m=M.state(),L=[],S=BD.SCENES;function add(k,i,t,x,
   if(ev&&M.where(ev)!=null)add('e',M.where(ev),null,null,'next','Go',ev,{free:1});
   BD.mine().forEach(function(id){add('o',M.where(id),S[id].t,S[id].why+'. '+S[id].place,'job|'+id,'Play',id,{fear:S[id].fear});});
   BD.jobs().forEach(function(id){add('m',M.where(id),S[id].t,S[id].place,'job|'+id,'Play',id,{fear:S[id].fear});});
-  var p=BD.patrol();add('c',M.night(),'Go out at night',p.place,'patrol','Fight','night',{fear:p.fear,yen:p.pay});
+  var p=BD.patrol();add('c',M.night(),p.id?S[p.id].t:'Go out at night',p.id?'Tonight. '+p.place:p.place,'patrol',p.id?'Go out':'Fight','night',p.id?{fear:p.fear}:{fear:p.fear,yen:p.pay});
   m.nest.forEach(function(n,j){add('c',n.t,M.nestName(n),n.n+'. '+M.STAGE[n.b]+(n.b>1?', holding '+SIZE[n.b]+' tiles':'')+'. '+(BD.tamer()?'Exorcise it, or absorb it':'To be exorcised'),'nest|'+j,'Go in','nest'+j,{fear:n.b-1,yen:M.pay(n),big:n.b});});
   if(BD.legends)BD.legends().forEach(function(id){add('l',M.where(id),S[id].t,S[id].place,'job|'+id,'Go',id,{fear:S[id].fear});});
   if(BD.tamer())BD.hunts().filter(function(h){return !h.no;}).forEach(function(h){add('h',M.lair(h.id),BD.FOES[h.id].n,'You haven’t got this one','seek|'+h.id,'Hunt','z'+h.id);});
