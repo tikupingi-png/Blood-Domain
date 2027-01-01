@@ -43,7 +43,7 @@ var KH={yuji:'Sendai',junpei:'Kawasaki',nanami:'Setagaya',geto:'Chiba'},TO=['Nii
 function hash(s){var h=7;s=String(s);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%1000003;return h;}
 M.state=function(){var G=BD.G;if(!G)return null;if(!G.map)G.map={home:G.clan!=='none'&&M.seat[G.clan]!=null?M.seat[G.clan]:M.town(KH[G.kin]||TO[hash(G.name+G.tech)%TO.length]),at:[],tr:[],nest:[],wk:0};return G.map;};
 M.base=function(){var G=BD.G,m=M.state();return G.child?m.home:G.side==='curse'?M.town('Nakano'):M.school(G.school);};
-M.where=function(id){var a=AT[id];if(!a)return null;if(a==='home')return M.state().home;if(a==='shop')return M.shop();if(a==='school')return M.school('tokyo');if(a[0]==='#')return M.seat[a.slice(1)];return M.town(typeof a==='string'?a:a[BD.G.school==='kyoto'&&BD.G.side!=='curse'?1:0]);};
+M.where=function(id){var a=AT[id]||BD.SCENES[id]&&BD.SCENES[id].col;if(!a)return null;if(a==='home')return M.state().home;if(a==='shop')return M.shop();if(a==='school')return M.school('tokyo');if(a[0]==='#')return M.seat[a.slice(1)];return M.town(typeof a==='string'?a:a[BD.G.school==='kyoto'&&BD.G.side!=='curse'?1:0]);};
 M.shop=function(){return M.town(BD.G.school==='kyoto'&&BD.G.side!=='curse'?'Kyoto':'Ueno');};
 /* a curse you could catch lives in the same place all year. Two out of three are within reach */
 M.lair=function(id){var h=hash(id+'z'),b=M.base(),T=Object.keys(M.TOWN).map(function(k){return M.TOWN[k].i;}),n=T.filter(function(i){return M.km(b,i)<=M.NEAR;});return h%3?n[h%n.length]:T[h%T.length];};
@@ -80,7 +80,7 @@ M.grow=function(){var G=BD.G,m=M.state();old(m);if(G.child||m.wk===G.week)return
     if(n.b===4&&n.w>=9){var p=4+hash(n.t+'p'+n.w)%23;m.gone=(m.gone||0)+p;m.late=(m.late||0)+1;G.f.maplate=1;m.tr.push([n.t,G.week,M.nestName(n)+' was here. '+p+' people. Somebody else went, in the end.']);news(m,['bad',n.t,'Somebody else dealt with '+M.nestName(n).replace(/^The /,'the ')+'. They were too late for '+p+' people.']);return false;}
     if(n.b===3&&n.w%2===0&&M.km(M.base(),n.t)>M.NEAR&&!M.own[n.t]&&hash(n.t+'o'+G.week)%5<3){news(m,['ok',n.t,['Mei Mei was there. She’s already sent the bill.','A sorcerer from the other school got there first.','Two Grade 2s went in, and two came out.'][hash(n.t+G.week)%3]]);return false;}
     if(n.w%2===0&&n.b<4){n.b++;news(m,[n.b===4?'bad':'',n.t,n.b===4?'There’s nobody in the streets any more. It’s as big as it gets, and in three weeks it’ll be too late.':'It’s got bigger. It’s holding '+SIZE[n.b]+' tiles now.']);}return true;});}
-  for(var g=0;m.nest.length<4&&g<60;g++){var far=m.nest.length>=2,t=M.TOWN[pool[rn(pool.length)]].i,km=M.km(M.base(),t);if((km<=M.NEAR)===far||m.nest.some(function(n){return M.km(n.t,t)<45;}))continue;if(m.wk&&!far&&rn(3)===0)continue;var L=NL[Math.min(2,G.grade)];m.nest.push({t:t,f:L[rn(L.length)],b:1,w:0,n:NP[rn(NP.length)]});}
+  for(var g=0;m.nest.length<4&&g<60;g++){var far=m.nest.length>=2,t=M.TOWN[pool[rn(pool.length)]].i,km=M.km(M.base(),t);if((km<=M.NEAR)===far||m.nest.some(function(n){return M.km(n.t,t)<45;}))continue;if(m.wk&&!far&&rn(3)===0)continue;var L=NL[Math.min(2,G.grade)];m.nest.push({t:t,f:L[rn(L.length)],b:G.f.shibuyadone&&M.tiles[t].p===13?2:1,w:0,n:NP[rn(NP.length)]});}
   m.wk=G.week;};
 /* whoever the land belongs to pays better for it */
 M.pay=function(n){var k=M.own[n.t];return Math.round((BD.G.grade>1?5000:BD.G.grade?3000:1500)*[0,1,1.5,2.1,3][n.b]*(M.km(M.base(),n.t)>M.NEAR?1.5:1)*(k&&!M.fallen(k)?1.3:1)/100)*100;};
@@ -120,7 +120,8 @@ M.spots=function(){var G=BD.G,m=M.state(),L=[],S=BD.SCENES;function add(k,i,t,x,
   if(G.f.tokita||G.week>3)add('t',M.shop(),'Mrs Tokita’s shop','Keys cut, shoes mended, and the rest of it.','shop','Look','shop',{free:1});
   BD.people().forEach(function(w){add('p',M.person(w.id),BD.WHO[w.id].n,w.s?'There’s something on their mind.':BD.WHO[w.id].d,'meet|'+w.id,w.s?'Talk':'Spend time',w.id);});
   add('x',m.home,G.clan==='none'?'Your parents’ house':'Home of the '+BD.CLANS[G.clan].n,M.fallen(G.clan)?'There’s nobody there any more.':M.homeless()?'There’s a curse sitting on your home. Nobody’s sleeping there until it’s gone.':'There’s always something in the fridge for you.',M.fallen(G.clan)||M.homeless()?null:'home','Go home','home');
-  if(G.done.court)[['Ikebukuro','Tokyo Colony No. 1'],['Shinjuku','Tokyo Colony No. 2'],['Sendai','Sendai Colony'],['Sakurajima','Sakurajima Colony']].forEach(function(g){add('g',M.town(g[0]),g[1],'The wall goes up into the clouds. There are ten of them. You know where four are.',null,null,g[0]);});
+  if(BD.players){BD.players().forEach(function(id){var z=S[id];add('g',M.where(id),z.t,z.place,'job|'+id,z.gold?'Choose':'Go in',id,z.gold?{free:1}:{fear:z.fear});});
+    M.walls().forEach(function(w){if(!L.some(function(p){return p.k==='g'&&p.i===w.i;}))add('g',w.i,{Ikebukuro:'Tokyo Colony No. 1',Shinjuku:'Tokyo Colony No. 2',Sendai:'Sendai Colony',Sakurajima:'Sakurajima Colony'}[w.k],'The wall goes up into the clouds. Nobody here needs you at the moment.',null,null,w.k);});}
   return L;};
 /* the n-th tile away from this one, always the same */
 M.beside=function(i,n){return M.tiles.filter(function(t){return t.p!==47||M.tiles[i].p===47;}).sort(function(a,b){return M.km(a.i,i)-M.km(b.i,i);})[n].i;};

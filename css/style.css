@@ -144,3 +144,4 @@ dl{padding:4px 13px}dl div{display:flex;justify-content:space-between;gap:12px;p
 .mpm h3{margin:0 0 4px;color:#f0cf72;font-size:20px}.mpm h3::after{display:none}.mpm .s{font-size:15px;color:var(--dust)}.mpm{max-height:84%;overflow-y:auto}.mpm .b small{display:block}
 .foe.grown>:nth-child(2){filter:saturate(1.5) hue-rotate(-34deg) contrast(1.15);scale:1.22;transform-origin:50% 100%}
 .nws .ok{border-color:#3f6d55;background:#16291f}
+.tal2{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--bone)}
