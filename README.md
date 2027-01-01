@@ -15,6 +15,8 @@ A life game in the world of Jujutsu Kaisen, for the phone and the browser. A fre
 - What you save or lose comes back later, and there’s a list of what’s different because of you
 - Twelve relatives from the series, if you spend a roll on it and are lucky
 
+- A map of Japan with 1,000 tiles in all 47 prefectures: missions, curses, clan land, people, schools, colonies and your own traces. Near is free, far costs a train ticket or the whole week
+
 ## How it’s built
 
 Plain JavaScript, no build step. Open `index.html` through any web server.
@@ -30,6 +32,9 @@ Plain JavaScript, no build step. Open `index.html` through any web server.
 | `js/shibuya.js` | the night of 31 October and the morning after |
 | `js/events.js` | the other frozen moments: childhood, July, October, November, Shinjuku, New Year |
 | `js/family.js` | relatives, and their scenes |
+| `js/japan.js` | the 1,000 tiles, made by `docs/map/make.py` and `docs/map/pack.py` |
+| `js/map.js` | the map without a screen: places, distances, trains, fog, nests, clan land |
+| `js/mapui.js` | the map on the screen. Movement (trains, fog) can be added as `BD.MAPFX = function (ctx, view, now)` in a file of its own |
 | `js/art.js` | pictures as SVG |
 | `js/domains.js` | domain expansions: `BD.DOMAINS[technique] = function (canvas, done)`, and the awakening: `BD.AWAKENING = function (canvas, done, {tech, rare, six})` |
 | `js/faces.js` | drawn faces and the scenery, both from Shindai |
@@ -38,5 +43,7 @@ Plain JavaScript, no build step. Open `index.html` through any web server.
 Test: `node tools/test.js 100` plays a hundred lives. `node tools/test.js 100 1 sloppy` plays them badly and shows how hard the fights are.
 
 When something’s uploaded, raise the number behind `?v=` in `index.html`, so that phones don’t mix old and new files.
+
+The outline of Japan is from jpn-atlas (BSD-3-Clause, Dan Henri, see `docs/map/LICENSE-jpn-atlas.txt`), made from the Global Map Japan of the Geospatial Information Authority of Japan.
 
 What’s been decided is in `docs/decisions.md`. The fonts are under the Open Font License, see `fonts/`. The kanji are a selection from Yuji Boku: a new character in a text needs a new selection.

@@ -44,6 +44,9 @@ Never more than about twelve signs at once: from far away they're gathered into 
 | the rest | country: weather, finds, short meetings, and the way there |
 
 ## Order
+
+**In the game since 1 January:** points 1 and 2, and from 3 the places of the curses (they get one step worse every third week, up to three) and the hunt on the map. Still missing: curses that spread to the tiles next door, and everything from point 4 on apart from the colonies, Tokyo without trains and the fallen Zenin.
+
 1. **The map itself:** Shindai's engine with Japan's tiles, moving and zooming, home, fog, schools, shops, stations. Existing quests and jobs get their place. Old saves get a home that fits their clan.
 2. **Layers:** missions, own quests, story events, people, clan territory.
 3. **Curses on the map:** nests that grow, hunting for Getō's technique.
