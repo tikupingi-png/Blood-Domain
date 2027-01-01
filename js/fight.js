@@ -10,8 +10,10 @@ function rule(f,k){return f.e.rule&&f.e.rule.k===k&&!(f.q.lock>0);}
 F.rule=rule;
 F.start=function(id,o){var G=BD.G,e=BD.FOES[id],T=BD.TECHS[G.tech],m=BD.maxHp(),s=BD.sum;
   if(o&&o.fear)e=Object.assign({},e,{hp:Math.round(e.hp*(1+.12*o.fear)),at:e.at*(1+.07*o.fear)});
+  /* a nest on the map: what's had time to grow is measured against how strong you are, so it never gets harmless */
+  if(o&&o.nest){var b=o.nest,y=F.punch()*2;e=Object.assign({},e,{n:o.nm||e.n,g:Math.min(e.g,[9,9,3,2,1][b]),hp:Math.round(Math.max(e.hp*[0,1,1.15,1.35,1.6][b],b>1?y*[0,0,3.8,5.8,8][b]:0)*(o.weak||1)),at:Math.max(e.at*[0,1,1.1,1.2,1.3][b],b>1?m*[0,0,.155,.245,.335][b]:0)});}
   if(o&&/^hold/.test(o.goal||''))e=Object.assign({},e,{hp:Math.round(e.hp*2.1)});// a task that's about holding out needs something that lasts
-  var f={id:id,e:e,n:1,p:{hp:Math.max(10,Math.round(m*Math.max(G.hp,(o&&o.floor)||.4))),max:m,ce:BD.maxCe(),cmax:BD.maxCe(),shield:s('plate'),cd:{}},q:{hp:e.hp,max:e.hp},i:0,log:[],read:0,told:0,flash:0,over:null,first:s('first'),beat:0,o:o||{},t:{},hist:[],store:0,plate:e.rule&&e.rule.k==='plate'?1:0};(G.hold||[]).forEach(function(k){var T=BD.TOOLS[k];f.t[k]={u:T.use?T.use+(k!=='clock'&&BD.knows(k)?1:0):99,cd:0};});
+  var f={id:id,e:e,n:1,p:{hp:Math.max(10,Math.round(m*Math.max(G.hp,(o&&o.floor)||.4)*(o&&o.tired||1))),max:m,ce:BD.maxCe(),cmax:BD.maxCe(),shield:s('plate'),cd:{}},q:{hp:e.hp,max:e.hp},i:0,log:[],read:0,told:0,flash:0,over:null,first:s('first'),beat:0,o:o||{},t:{},hist:[],store:0,plate:e.rule&&e.rule.k==='plate'?1:0};(G.hold||[]).forEach(function(k){var T=BD.TOOLS[k];f.t[k]={u:T.use?T.use+(k!=='clock'&&BD.knows(k)?1:0):99,cd:0};});
   f.moves=BD.TREE.filter(function(n){return n.tech&&n.tech!=='pas'&&n.tech!=='dom'&&G.nodes[n.id];}).map(function(n){return Object.assign({id:n.tech},T[n.tech]);});if(BD.tamer())f.moves=f.moves.filter(function(m){return m.id!=='a';}).concat((G.zoo||[]).map(function(z){return BD.pet(z.id);}));f.dom=G.nodes.t_d?T.dom:null;if(G.six)f.read=99;F.f=f;plan(f);return f;};
 function plan(f){var k=KIND[f.e.plan[f.i%f.e.plan.length]];f.plan=k;f.i++;if(f.q.lock>0&&k==='tech')f.plan='quick';f.say=f.e.say[f.plan==='tech'?'t':f.plan[0]];}
 F.answer=function(f){return {heavy:'dodge',quick:'guard',guard:'time',charge:'hit',tech:f.e.tech.ans==='strike'?'hit':f.e.tech.ans}[f.plan];};
