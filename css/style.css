@@ -89,7 +89,7 @@ dl{padding:4px 13px}dl div{display:flex;justify-content:space-between;gap:12px;p
 .nd.rt,.nd.dom{width:100px;margin:-42px 0 0 -50px}.nd.rt span,.nd.dom span{width:84px;height:84px;font-size:32px;border-width:3px;overflow:hidden}.nd.rt .face{width:100%}.nd.dom u{top:64px;right:9px}.nd.sel span{outline:3px solid #fff;outline-offset:3px}
 .det{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(60px + env(safe-area-inset-bottom));width:100%;max-width:640px;background:var(--grain),var(--surface);border-top:2px solid var(--metal);border-radius:16px 16px 0 0;padding:13px 15px 21px}.det h3{font-size:18px;color:var(--accent);margin:0}.det h3:after{display:none}.det p{margin:3px 0 10px;font-size:15px}
 /* the fight */
-.foe{height:222px}.foe svg:not(:first-child){position:absolute;left:50%;top:8px;height:190px;transform:translateX(-50%);filter:drop-shadow(0 0 10px #ff6a5e88)}.foe .face{position:absolute;left:50%;top:14px;height:182px;transform:translateX(-50%);border-radius:14px;border:2px solid var(--metal);box-shadow:0 0 26px #e0263a88}
+.foe{height:222px}.foe svg:not(:first-child){position:absolute;left:50%;top:8px;height:190px;transform:translateX(-50%);filter:drop-shadow(0 6px 10px #12072e99)}.foe .face{position:absolute;left:50%;top:14px;height:182px;transform:translateX(-50%);border-radius:14px;border:2px solid var(--metal);box-shadow:0 0 26px #e0263a88}
 .foe.hit svg:not(:first-child),.foe.hit .face{animation:hit .32s}.foe.them svg:not(:first-child),.foe.them .face{animation:them .32s}@keyframes hit{30%{transform:translateX(calc(-50% + 16px)) rotate(4deg)}60%{transform:translateX(calc(-50% - 9px))}}@keyframes them{40%{transform:translateX(-50%) translateY(18px) scale(1.14)}}
 .fight .sheet{gap:10px;padding-top:14px}.fh .bar{height:12px;margin-top:7px}
 .plan{background:#4a0f1a;border:1px solid #a3323f;border-radius:10px;padding:10px 13px}.plan b{display:block;line-height:1.35}.plan .s{color:#ffd0cb}
@@ -148,3 +148,11 @@ dl{padding:4px 13px}dl div{display:flex;justify-content:space-between;gap:12px;p
 .who .cr{overflow:hidden;flex:none;position:relative}.who .cr svg{position:absolute;width:128%;height:128%;left:-14%;top:-4%}
 /* the eye behind the page headers: whatever's written on it has to stay readable */
 .hd,.ph{text-shadow:0 1px 3px #0a0626,0 0 8px #0a0626}.hd .nm{color:#fff}.hd .s{color:#dbe9ff}.hd .ib{background:#120a2ec0;border-radius:11px}.hd .hl .gold{background:#120a2ec0;border-radius:8px;padding:1px 8px;text-shadow:none}
+/* curses fill the screen wherever there's room for it. Small phones keep the flat version */
+.who .cr svg{width:215%;height:215%;left:-57%;top:-22%}
+@media(min-height:740px){.foe,.fight .foe{height:min(38vh,460px)}.foe svg:not(:first-child){height:112%;top:-3%}.foe .face{height:82%;top:5%}}
+@media(min-height:740px) and (min-width:700px){.foe,.fight .foe{height:min(44vh,560px)}}
+.foe:not(.hit):not(.them) svg:not(:first-child){animation:loom 5.5s ease-in-out infinite}
+@keyframes loom{50%{transform:translateX(-50%) scale(1.035) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.foe svg:not(:first-child){animation:none!important}}
+

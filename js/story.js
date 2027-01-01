@@ -268,6 +268,17 @@ You’ve been the heir of the Gojō for fifteen years, and for a while now you�
 She taps on the list on the wall. BROOMS, 4. BUCKETS, 2. HEIR, 1. “Nobody upstairs has ever read a storage list.”
 > “So I’m hidden. With the buckets.” => “You’re the most expensive thing in this building,” says Kirishima. “You’ll be behaving like a bucket until you’re strong enough not to have to.” -> end ; keep:whyb ; control+1 ; pts+1 ; bond:kiri+1
 > “I don’t need to hide from anybody.” => “He said that you’d say that,” says Kirishima. She gives you an envelope. Inside there’s a drawing of you with a crown on and a very small cape. Under it: PROVE IT. THEN I’LL TAKE THE SIGN DOWN. S.G. -> end ; keep:whyb ; body+1 ; pts+1 ; bond:kiri+1`},
+whysign:{t:'The Sign Comes Down',bg:'school',week:4,when:'whyb&side:sorcerer&clan:gojo&grade:3&!shibuyadone',b:`
+# a @gojo
+At seven in the morning somebody’s standing on your desk with a screwdriver, and he’s two metres tall. “Grade 2,” says Satoru Gojō. “I read it in the minutes. The old men read it, too. One of them had to lie down.”
+He’s got the sign under his arm. Behind it, on the door, there’s a paler patch, and in it somebody’s written in pencil, eleven years ago: CLASS B. It had been there the whole time.
+“So now they know that I’ve got an heir,” he says. “And now they’ve also read what happened to the last three things that wanted to eat you. That’s better than a cupboard.” He gives you the sign. “You can move over to Class A on Monday. There’s a window there.”
+> “I’m staying in Class B.” => He looks at Suzu’s jars, and at Gorō’s timetables, and at the tomato. Then he takes his blindfold off on one side, only for a second, as if he wanted to see it properly. “Yeah,” he says. “I would, too.” -> b ; bond:suzu+2 ; bond:goro+2 ; bond:kiri+2
+> “They should’ve been afraid of me from the beginning.” => He’s grinning so widely that you can see it from behind. “There it is,” he says. “Sixty-one people have been waiting fifteen years for that sentence. I’ll ring up the cook.” -> b ; body+1 ; energy+1
+# b @kiri
+“He’s left the screws,” says Kirishima. She’s counting them. “There were four. He’s only left three.” She screws CLASS B onto the door herself, with one hand, and it’s perfectly straight.
+STORAGE is standing on the windowsill now, behind the tomato plant. It keeps the draught out.
+> Water the tomato -> end ; pts+2 ; keep:signdown ; log:Satoru Gojō took the sign off the door himself. The higher-ups know who you are now.`},
 arrivec:{t:'The Room Above the Shop',bg:'shop',b:`
 # a @rei
 There’s a room above the sweet shop with two mattresses, a hotplate, and a window that you can only open if you know it personally. “The left side’s mine,” says Rei. “The hotplate’s everybody’s. The bucket’s for the rain.”

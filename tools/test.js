@@ -27,6 +27,8 @@ for(const k in BD.VIEWS)ok(!/undefined|NaN/.test(BD.VIEWS[k](200)),'view '+k);fo
 /* everybody who speaks can be drawn */
 for(const w in BD.WHO){let t='';try{t=BD.face(w)||'-';if(BD.WHO[w].art)t+=BD.art(w);}catch(e){t='undefined '+e.message;}ok(!/undefined|NaN/.test(t),'picture of '+w+' '+t.slice(0,80));}
 for(const k in BD.FOES)ok(!/undefined|NaN/.test(BD.art(BD.FOES[k].art||k)),'picture of the curse '+k);
+require('./horror.js');for(const k in BD.FOES){const a=BD.FOES[k].art||k;ok(BD.HORROR[a]||BD.FOES[k].face||/^(spar|mahito|itsuki)$/.test(k)||BD.FOES[k].human,'not terrifying yet '+a);}
+for(const a of BD.CURSES){ok(!/[\u0001\u0002]|undefined|NaN/.test(BD.paint(a)),'badly painted '+a);ok(require('fs').existsSync(__dirname+'/../'+BD.artUrl(a).split('?')[0]),'no picture, run tools/bake.js: '+a);}
 for(const k in BD.PET)ok(BD.FOES[k]&&BD.BIG[BD.FOES[k].g]!=null&&BD.PET[k].d,'pet '+k);
 /* curses: a slot for every third level, nothing too big, and every one of them does something */
 {BD.newLife({side:'sorcerer',name:'T',sex:'m',clan:'none',tech:'spirit'});const G=BD.G;G.child.reveal='spirit';BD.accept();ok(G.zoo.length===1&&G.zoo[0].id==='tunnel','the first one');delete G.child;G.cur=null;ok(BD.slots()===2,'two at the start');G.lv=3;ok(BD.slots()===3,'three at level 3');G.lv=7;ok(BD.tooBig('wash')&&!BD.swallow('wash'),'too big');ok(!BD.catchable('spar')&&!BD.catchable('mahito')&&!BD.catchable('sukuna'),'people and special grades');
