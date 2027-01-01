@@ -59,7 +59,7 @@ Each about six chapters with real conversations, two to four connected fights an
 - **Grades 4 to 1 and Special Grade:** they decide which quests you’re sent on. You need somebody to recommend you, so people matter more than points.
 - **What’s inherited:** a technique comes with the blood, never for certain. The family book and the vows are always passed on.
 
-## Cursed tools (suggestion)
+## Cursed tools (suggestion; most of it is in, see decisions.md)
 
 One rule: **a tool isn’t a number, it’s a move.** Every tool has a good picture, one to three moves, one thing it does to the enemy, and one thing it costs you. No tool is only “+10”.
 

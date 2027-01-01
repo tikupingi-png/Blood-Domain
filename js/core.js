@@ -21,7 +21,7 @@ BD.nm=function(w){var x=BD.WHO[w]||{n:w},G=BD.G;return x.real&&G&&(G.kin===w||BD
 /* ---- a life ---- */
 BD.newLife=function(o){
   var c=BD.CLANS[o.clan],G=BD.G={v:1,e:1,side:o.side||'sorcerer',name:String(o.name||'').trim().slice(0,18)||'Ren',sex:o.sex||'m',clan:o.clan,tech:'none',six:o.clan==='gojo'&&o.six?1:0,school:'tokyo',
-    week:0,act:2,hp:1,yen:3000,xp:0,lv:1,pts:2+(c.fx.pts||0),nodes:{root:1,t_a:1},stats:{body:1+(c.fx.body||0),energy:1,control:1+(c.fx.control||0)},marks:[],asleep:1,rolls:o.rolls||0,child:{age:0,wake:4+Math.floor(R()*4),fate:o.tech||null},bond:{},kin:o.kin&&o.kin!=='nobody'?o.kin:null,f:{},log:[],grade:0,wins:0,done:{},cur:null,god:o.god?1:0,used:{}};
+    week:0,act:2,hp:1,yen:3000,xp:0,lv:1,pts:2+(c.fx.pts||0),nodes:{root:1,t_a:1},stats:{body:1+(c.fx.body||0),energy:1,control:1+(c.fx.control||0)},marks:[],tl:{},hold:[],asleep:1,rolls:o.rolls||0,child:{age:0,wake:4+Math.floor(R()*4),fate:o.tech||null},bond:{},kin:o.kin&&o.kin!=='nobody'?o.kin:null,f:{},log:[],grade:0,wins:0,done:{},cur:null,god:o.god?1:0,used:{}};
   if(G.god)G.f.god=1;if(G.kin){var kx=BD.KIN[G.kin];Object.keys(kx.st||{}).forEach(function(k){G.stats[k]+=kx.st[k];});G.bond[G.kin]=3;}
   G.cur={s:'y0',n:null};BD.save();return G;};
 /* ---- childhood: a year at a time. The technique's asleep until the awakening, somewhere between four and seven ---- */
@@ -58,7 +58,7 @@ function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){BD.n
 function load(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 BD.save=function(){if(BD.G)store(KEY,BD.G);store(META,BD.meta);};
 BD.load=function(){var m=load(META),g=load(KEY);if(m&&typeof m==='object')Object.keys(BD.meta).forEach(function(k){if(typeof m[k]==='number')BD.meta[k]=m[k];});
-  if(g&&g.kin&&!BD.KIN[g.kin])g.kin=null;if(g&&g.v===1&&BD.CLANS[g.clan]&&BD.TECHS[g.tech]&&g.stats&&g.nodes&&g.f&&g.bond){BD.G=g;if(g.cur&&!BD.SCENES[g.cur.s])g.cur=null;if(!g.e)['detention','bridge'].forEach(function(s){if(!g.child&&BD.SCENES[s].friday<g.week&&!g.done[s])g.done[s]=-1;});g.e=1;return true;}BD.G=null;return false;};
+  if(g&&g.kin&&!BD.KIN[g.kin])g.kin=null;if(g&&g.v===1&&BD.CLANS[g.clan]&&BD.TECHS[g.tech]&&g.stats&&g.nodes&&g.f&&g.bond){BD.G=g;g.tl=g.tl||{};g.hold=(g.hold||[]).filter(function(t){return BD.TOOLS[t]&&g.tl[t];});if(g.cur&&!BD.SCENES[g.cur.s])g.cur=null;if(!g.e)['detention','bridge'].forEach(function(s){if(!g.child&&BD.SCENES[s].friday<g.week&&!g.done[s])g.done[s]=-1;});g.e=1;return true;}BD.G=null;return false;};
 /* the end of a life pays rolls for the next one */
 BD.worth=function(){var G=BD.G,s=G.wins+G.grade*3+Math.floor((G.ppl||0)/30)+(G.f.saved||0)*4+Object.keys(G.bond).reduce(function(a,k){return a+Math.max(0,G.bond[k]);},0);return {s:s,rolls:s>=26?3:s>=14?2:s>=6?1:0};};
 BD.endLife=function(){var w=BD.worth();if(!BD.G.god){BD.meta.rolls=w.rolls;BD.meta.six=Math.min(10,(BD.meta.six||0)+(w.rolls>=2?1:0));}BD.meta.lives++;BD.G=null;try{localStorage.removeItem(KEY);}catch(e){}store(META,BD.meta);return w;};
@@ -72,7 +72,7 @@ function parse(b,id){var N={},n=null,first=null;b.split('\n').forEach(function(l
       var p=l.split(' -> '),q=p[0].split(' => ');var h=q[0].split(' ~ ');c.t=h[0].trim();c.d=(h[1]||'').trim();c.r=(q[1]||'').trim();if(p.length!==2)throw Error(id+': no way on: '+l);var z=p[1].split(' ; '),w=z.shift().split(' / ');c.to=w[0].trim();c.lose=w[1]?w[1].trim():null;c.fx=z.map(function(x){return x.trim();});n.c.push(c);return;}
     m=/^\?([^|]+)\|\s*(.*)$/.exec(l);n.x.push(m?{if:m[1],t:m[2]}:{if:null,t:l});});return N;}
 BD.is=function(c){if(!c)return true;var G=BD.G;return c.split('/').some(function(a){return a.split('&').every(function(x){x=x.trim();var no=x[0]==='!';if(no)x=x.slice(1);var p=x.split(':'),v;
-    if(p.length===1)v=x==='six'?!!G.six:!!G.f[x];else if(p[0]==='clan')v=G.clan===p[1];else if(p[0]==='tech')v=G.tech===p[1];else if(p[0]==='side')v=G.side===p[1];else if(p[0]==='school')v=G.school===p[1];else if(p[0]==='done')v=!!G.done[p[1]];else if(p[0]==='kin')v=G.kin===p[1];else if(p[0]==='yen')v=G.yen>=+p[1];else if(p[0]==='bond')v=(G.bond[p[1]]||0)>=+p[2];else throw Error('condition '+x);
+    if(p.length===1)v=x==='six'?!!G.six:!!G.f[x];else if(p[0]==='clan')v=G.clan===p[1];else if(p[0]==='tech')v=G.tech===p[1];else if(p[0]==='side')v=G.side===p[1];else if(p[0]==='school')v=G.school===p[1];else if(p[0]==='tool')v=BD.owns(p[1]);else if(p[0]==='done')v=!!G.done[p[1]];else if(p[0]==='kin')v=G.kin===p[1];else if(p[0]==='yen')v=G.yen>=+p[1];else if(p[0]==='bond')v=(G.bond[p[1]]||0)>=+p[2];else throw Error('condition '+x);
     return no?!v:v;});});};
 BD.say=function(t){var G=BD.G,f=G.sex==='f',W={N:G.name,C:BD.CLANS[G.clan].n,T:BD.TECHS[G.tech].n,A:BD.TECHS[G.tech].a.n,he:f?'she':'he',He:f?'She':'He',him:f?'her':'him',his:f?'her':'his',boy:f?'girl':'boy',son:f?'daughter':'son',S:G.school==='kyoto'?'Kyoto':'Tokyo',P:(G.ppl||0)-(G.p0||0),Q:G.ppl||0,K:G.kin?BD.KIN[G.kin].n:''};
   return t.replace(/\[([^\[\]:]+(?::[\w]+)*)\?([^|\]]*)\|([^\]]*)\]/g,function(m,c,a,b){return BD.is(c)?a:b;}).replace(/\{(\w+)\}/g,function(m,k){if(!(k in W))throw Error('word '+m);return W[k];});};
@@ -85,6 +85,7 @@ BD.fx=function(x){var G=BD.G,m;
   if((m=/^hurt:(\d+)$/.exec(x))){G.hp=Math.max(.1,G.hp-m[1]/100);return 'You’re hurt';}
   if((m=/^heal:(\d+)$/.exec(x))){G.hp=Math.min(1,G.hp+m[1]/100);return 'You feel better';}
   if((m=/^ppl\+(\d+)$/.exec(x))){G.ppl=(G.ppl||0)+ +m[1];return +m[1]+(m[1]==='1'?' person':' people')+' brought out';}
+  if((m=/^tool:(\w+)$/.exec(x))){BD.getTool(m[1]);return 'New tool: '+BD.TOOLS[m[1]].n;}
   if((m=/^xp\+(\d+)$/.exec(x))){var u=BD.gain(+m[1]);return u?'Level '+G.lv+', +'+u+(u>1?' Curse Points':' Curse Point'):'';}
   if((m=/^school:(tokyo|kyoto)$/.exec(x))){G.school=m[1];return m[1]==='kyoto'?'Kyoto Jujutsu High':'Tokyo Jujutsu High';}
   if((m=/^grade:(\d)$/.exec(x))){if(+m[1]>G.grade){G.grade=+m[1];return 'You’re '+BD.GRADES[G.grade].toLowerCase()+' now';}return '';}
@@ -103,7 +104,7 @@ BD.choose=function(i,res){var G=BD.G,c=G.cur,s=BD.SCENES[c.s],k=s.nodes[c.n].c[i
   var to=k.lose&&res==='lose'?k.lose:k.to,chips=k.fx.map(BD.fx).filter(Boolean),r=k.lose&&!BD.fightOf(k)&&res==='lose'?'':BD.say(k.r);
   /* a field: every place costs a moment and can be gone to once. When there are none left, it's decided without you */
   if(s.m&&c.n==='f'){if(c.m==null)c.m=s.m;(c.u=c.u||{})[i]=1;if(k.fx.indexOf('free')<0)c.m--;}if(s.m&&to==='f'&&c.m<=0)to='z';
-  if(to==='end'){var kid=G.child;G.done[c.s]=G.week+1;G.cur=/^o_/.test(c.s)?{s:G.side==='curse'?'arrivec':'arrive',n:null}:/^w_/.test(c.s)?{s:'world',n:null}:s.then?on(s.then):null;if(c.s==='wake')BD.reveal();if(!G.cur&&kid&&!kid.reveal){var y=BD.young();if(y)G.cur={s:y,n:null};}BD.save();return {end:1,r:r,chips:chips,s:s};}
+  if(to==='end'){var kid=G.child;G.done[c.s]=G.week+1;if(s.friday!=null||s.event&&!s.then&&!kid){var nx=BD.friday();if(nx&&!s.then)G.act=Math.max(G.act,1);}G.cur=/^o_/.test(c.s)?{s:G.side==='curse'?'arrivec':'arrive',n:null}:/^w_/.test(c.s)?{s:'world',n:null}:s.then?on(s.then):null;if(c.s==='wake')BD.reveal();if(!G.cur&&kid&&!kid.reveal){var y=BD.young();if(y)G.cur={s:y,n:null};}BD.save();return {end:1,r:r,chips:chips,s:s};}
   if(BD.fightOf(k))r='';c.n=to;c.r=r;c.chips=chips;BD.save();return {r:r,chips:chips,res:res};};
 /* the next part; one that isn't meant for this life is passed over */
 function on(id){while(id&&!BD.is(BD.SCENES[id].when))id=BD.SCENES[id].then;return id?{s:id,n:null}:null;}

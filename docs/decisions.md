@@ -98,3 +98,14 @@ Moments in which time stands still. You’re somewhere else each time, with your
 - **Decisions come back:** `BD.CHANGES` in `js/events.js` lists them, and the player sees the list on their own page and at the end.
 - **What can be changed:** single lives, if you've earned it and at a price. Mai (Maki stays weaker), Choso, Nanako and Mimiko, Junpei (only as his cousin), Nanami, Gojō (he loses his eyes, an arm and his strength). Kenjaku's plan and the big outcomes stay as they are.
 - **Family:** twelve relatives, a spin costs one roll, about half of the spins bring nobody. A relative brings their clan along; rolling the clan again can lose them. No romance with family.
+
+## Fights: cursed tools and rules (1 January 2027)
+
+- **Asked for** by the player: tools that do something different instead of only hitting harder, and enemies that don’t look cheap.
+- **Tools** (`js/tools.js`): one move, one price each. You own as many as you like and carry two, three without a technique. After five wins with it a tool knows you and gets better at its own thing. None of them is a plain plus on damage.
+- **Ours, for money** at Mrs Tokita’s: nail, bell, umbrella, ladle, scales, clock, full stop. The first one is on loan, one out of three, in week 3.
+- **From the series, never for money:** the Black Rope (from Yūta, if you’ve told him the truth; six pieces, then it’s gone), Dragon-Bone (in the house of the Zenin, costs a moment there), Playful Cloud (lent by Maki before Shinjuku). The Inverted Spear of Heaven and the Split Soul Katana aren’t in yet.
+- **Rules:** nearly every enemy has one, written under its health: learns, has a shell, feeds, grows, strikes twice, or changes at half its health. The Full Stop and everything that locks a technique switch the rule off.
+- **Drawing:** all enemies, tools and places go through the same ink filter in `js/art.js`. Ten of the weakest enemies were drawn again.
+- **November:** if two events fall into the same week, there’s time for one thing in between. The dates of the series stay.
+- **Crafting** is still only a note.

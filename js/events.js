@@ -251,6 +251,7 @@ In the end it all happens within one minute, under a motorway bridge. Yūta puts
 ?!yutatold| It’s so quiet that you can hear the ring click against the hilt. You’ve been sick, behind a pillar. You only find out two hours later that he’s sitting up again and asking for something to eat.
 ?warnedyuji| “You knew that somebody’d come,” says Yūji afterwards. “Thanks for telling me. I could wash my face first.”
 > ?yutatold| “How long did you practise that?” => “Never,” says Yūta, and now his hands *are* shaking. You’ve got a friend with a sword. You’ll need one. -> end ; keep:ringsdone ; keep:yutafriend ; pts+2 ; xp+110 ; log:You saw Yūta Okkotsu kill Yūji Itadori, and bring him back, and you were the only one who’d known.
+> ?yutatold&!tool:rope| “Can I have that? The black thing round your wrist?” => It’s a piece of rope, from somebody in Africa who nearly wept when he gave it away. “It gets shorter every time,” says Yūta. “Like most things.” He ties it round your wrist. He does a bow. -> end ; keep:ringsdone ; keep:yutafriend ; tool:rope ; pts+1 ; xp+110 ; log:You saw Yūta Okkotsu kill Yūji Itadori, and bring him back. He gave you the Black Rope.
 > ?!yutatold| Go and see whether it’s true => It’s true. He’s eating. “Sorry,” says Yūji, with his mouth full. -> end ; keep:ringsdone ; pts+1 ; xp+90 ; log:Yūji Itadori was dead for the second time, for about four minutes.`},
 
 zenin:{t:'The House That Went Quiet',friday:22,bg:'house',event:1,m:3,b:`
@@ -289,6 +290,7 @@ You didn’t even see the blade. You’re lying next to them on the stone floor,
 There’s one scroll for every child. TALENT, it says on them, or it doesn’t say anything.
 ?clan:zenin| Yours is quite far down. There’s only half a sentence on it. You read it. You wish you hadn’t.
 > Burn them => They burn very well. It’s four hundred years, and it takes four minutes. -> f ; keep:scrolls ; energy+1
+> ?!tool:dragon| There’s a long case behind them. Take that => They’ve cleared the armoury, but nobody thought of the wardrobe. It’s a sword with a spine. It looks at your hands, and at what’s been done to them, and it seems to be pleased. -> f ; tool:dragon
 > Put them in your bag => Somebody’s got to be able to prove what it was like. -> f ; keep:scrollskept
 # z @maki
 ?maisaved| In the yard fifty men are standing in a circle, and in the middle there’s Maki Zenin. She’s got a hole in her stomach, and glasses with a crack in them. She isn’t strong enough for this. She does it all the same, and you do the other half, and it takes until dark. When it’s over, half of them have got away. They’ll remember you.
@@ -475,6 +477,7 @@ Everybody who’s still got two legs is running round the yard. The ones with on
 You’ve got a month, and that’s far too little for everything. So what’s it going to be?
 > Swap bodies with Kusakabe for a day, and learn how he stands => It’s disgusting. He’s got a bad back, and a sweet tooth. But now you know what it feels like not to be hit. -> end ; body+3 ; keep:prepbody
 > ?yukibook| Go through the notebook with Yūji, page by page => There are two of you, and you understand about a third of it each. They’re different thirds. In the third week he’s hitting a sandbag, and it’s the *stuffing* that’s screaming. “Again,” says Yūji. He’s not smiling, but he’s nearly there. -> end ; control+2 ; keep:prepsoul
+> Train with Maki. She’ll lend you something => “That’s Playful Cloud,” says Maki. “There’s no trick to it. If you’re weak, it’s a stick.” She puts you on your back with it eleven times. At the twelfth you’re still standing, and she’s so pleased that she does it again. -> end ; tool:cloud ; body+2 ; keep:prepcloud ; log:Maki lent you Playful Cloud. She wants it back.
 > Go round everybody, and ask them what they still want to do => They’re small things. Eat eel. Ring somebody. See the sea. You’ve borrowed a bus, and you’re driving everybody to the sea in December, and nobody’s allowed to say a single sensible sentence. It’s minus two. It’s the best day of the year. -> end ; energy+2 ; keep:prepsea ; heal:100 ; log:In December you all drove to the sea. It was minus two.`},
 
 shin1:{t:'The 24th of December',friday:29,bg:'ruin',event:1,m:2,then:'shin2',clock:'11:00',b:`
