@@ -75,7 +75,7 @@ function next(){var G=BD.G;if(!G)return title();if(G.child&&G.child.reveal)retur
 ACT.go=next;
 var FACE={chess:'棋',kota2:'窓',piano:'鍵',suzu:'音',goro:'荷',kiri:'師',mei:'冥',gojo:'五',naobito:'禪',rei:'領',nakano:'飴',haru:'春',gran:'釘',elder:'老',mio:'澪',panda:'熊',foot:'影',itsuki:'剣',junpei:'映',mahito:'縫',nanami:'七',yuji:'虎',monk:'袈'};
 function top(s,bg){return '<div class="view">'+BD.place(bg||s.bg,s.event)+(s.clock?'<div class="clock t">'+s.clock+'</div>':s.event?'<div class="clock" lang="ja" aria-hidden="true">止</div>':'')+'</div><div class="sheet">'+(s.event?'<span class="tag">Time is frozen</span>':'')+'<h2>'+E(s.t)+'</h2>';}
-function pic(w){return BD.face(w)||'<i lang="ja" aria-hidden="true">'+(FACE[w]||'人')+'</i>';}
+function pic(w){return BD.face(w)||BD.WHO[w]&&BD.WHO[w].art&&'<i class="cr" aria-hidden="true">'+BD.art(w)+'</i>'||'<i lang="ja" aria-hidden="true">'+(FACE[w]||BD.WHO[w]&&BD.WHO[w].kj||'人')+'</i>';}
 function chips(c){return c&&c.length?'<div class="chips">'+c.map(function(x){return '<span>'+E(x)+'</span>';}).join('')+'</div>':'';}
 function story(){var v=BD.scene();show(top(v.s,v.bg)+'<div class="story">'+(v.r?'<p class="r">'+E(v.r)+'</p>':'')+chips(v.chips)+(v.who?'<div class="who">'+pic(v.who)+'<b>'+E(BD.nm(v.who))+'</b></div>':'')+v.x.map(function(p){return '<p>'+E(p)+'</p>';}).join('')+'</div>'+(v.field?field(v):'<div class="st push">'+v.ch.map(function(c){return '<button class="b" data-a="ch|'+c.i+'">'+E(c.t)+(c.odds!=null?'<small>'+pc(c.odds)+' chance</small>':c.fight?'<small>Fight: '+E(BD.FOES[c.fight].n)+(c.goal?'. '+E(BD.goal({o:{goal:c.goal},n:1,p:{hp:1,max:1}}).t):'')+'</small>':'')+'</button>';}).join('')+'</div>')+'</div>','scene'+(v.s.event?' frozen':''));}
 /* a field: places, moments, and what happens without you */
@@ -106,7 +106,7 @@ function soon(){return Object.keys(BD.SCENES).filter(function(s){var x=BD.SCENES
 ACT.jump=function(){BD.G.week=Math.max(BD.G.week,soon());BD.G.act=2;BD.save();hub();};ACT.points=function(){BD.G.pts+=10;BD.save();hub(['+10 Curse Points']);};
 ACT.next=function(){var r=BD.nextWeek();if(r==='stop')return finish();if(r==='event'||r==='scene')return story();hub();};
 /* ---- the map ---- */
-function peek(t){var n=MU.signs().filter(function(p){return p.a;}).length;setTimeout(function(){var c=document.getElementById('pkc');if(c)MU.peek(c);},0);return '<button class="pk" data-a="map" aria-label="'+t+'. Open the map"><canvas id="pkc" aria-hidden="true"></canvas><span><b>'+t+'</b><i>'+(n?n+(n===1?' thing':' things')+' marked':'Have a look')+' ›</i></span></button>';}
+function peek(t){var n=MU.signs().filter(function(p){return p.a&&p.k!=='h'&&p.k!=='l';}).length;setTimeout(function(){var c=document.getElementById('pkc');if(c)MU.peek(c);},0);return '<button class="pk" data-a="map" aria-label="'+t+'. Open the map"><canvas id="pkc" aria-hidden="true"></canvas><span><b>'+t+'</b><i>'+(n?n+(n===1?' thing':' things')+' marked':'Have a look')+' ›</i></span></button>';}
 function road(id){var w=M.way(M.where(id));return w.km<=M.NEAR?'':' · 📍 '+E(M.name(M.where(id)))+', '+(w.x?'takes the whole week':'by train, '+yen(w.yen));}
 MU.init({E:E,yen:yen,fear:fear,ev:function(id){return EV[id];}});
 ACT.map=function(){V.dr=null;show(MU.html(),'map');MU.mount(document.getElementById('mpc'));};

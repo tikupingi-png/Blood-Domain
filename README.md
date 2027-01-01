@@ -35,6 +35,7 @@ Plain JavaScript, no build step. Open `index.html` through any web server.
 | `js/japan.js` | the 1,000 tiles, made by `docs/map/make.py` and `docs/map/pack.py` |
 | `js/map.js` | the map without a screen: places, distances, trains, fog, nests, clan land |
 | `js/colonies.js` | the eight players in the colonies, points, your own rule, and what the map says about places |
+| `js/legends.js` | the legends of the prefectures: eleven so far, and the six curses among them |
 | `js/mapui.js` | the map on the screen. Movement (trains, fog) can be added as `BD.MAPFX = function (ctx, view, now)` in a file of its own |
 | `js/art.js` | pictures as SVG |
 | `js/domains.js` | domain expansions: `BD.DOMAINS[technique] = function (canvas, done)`, and the awakening: `BD.AWAKENING = function (canvas, done, {tech, rare, six})` |

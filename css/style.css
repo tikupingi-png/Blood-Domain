@@ -145,3 +145,4 @@ dl{padding:4px 13px}dl div{display:flex;justify-content:space-between;gap:12px;p
 .foe.grown>:nth-child(2){filter:saturate(1.5) hue-rotate(-34deg) contrast(1.15);scale:1.22;transform-origin:50% 100%}
 .nws .ok{border-color:#3f6d55;background:#16291f}
 .tal2{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--bone)}
+.who .cr{overflow:hidden;flex:none;position:relative}.who .cr svg{position:absolute;width:128%;height:128%;left:-14%;top:-4%}
